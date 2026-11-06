@@ -19,7 +19,7 @@ import {
 import { createContactHref } from "@/lib/contactContext";
 import { serializeJsonLd } from "@/lib/jsonLd";
 import { createBreadcrumbJsonLd, createCollectionPageJsonLd } from "@/lib/seo";
-import componentStyles from "@/app/(en)/components/ComponentSolutions.module.css";
+import componentStyles from "@/components/component-solutions/ComponentSolutions.module.css";
 
 type LocalizedApplicationsPageProps = {
   inLanguage: string;

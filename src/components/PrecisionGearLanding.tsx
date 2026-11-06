@@ -20,8 +20,8 @@ import { createContactHref } from "@/lib/contactContext";
 import type {
   DetailedComponentSolutionProps,
   ComponentDetailUi,
-} from "@/app/(en)/components/[slug]/DetailedComponentSolution";
-import shared from "@/app/(en)/components/ComponentSolutions.module.css";
+} from "@/components/component-solutions/types";
+import shared from "@/components/component-solutions/ComponentSolutions.module.css";
 import styles from "./PrecisionGearLanding.module.css";
 
 export function PrecisionGearLanding({

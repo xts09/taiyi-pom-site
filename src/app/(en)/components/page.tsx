@@ -19,7 +19,7 @@ import {
   createCollectionPageJsonLd,
   createPageMetadata,
 } from "@/lib/seo";
-import styles from "./ComponentSolutions.module.css";
+import styles from "@/components/component-solutions/ComponentSolutions.module.css";
 
 const componentSolutionsTitle =
   "Component Solutions for Modified POM Parts | Taiyi Polymer";

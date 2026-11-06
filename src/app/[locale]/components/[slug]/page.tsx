@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
-import { DetailedComponentSolution } from "@/app/(en)/components/[slug]/DetailedComponentSolution";
+import { DetailedComponentSolution } from "@/components/component-solutions/DetailedComponentSolution";
 import { applications } from "@/data/applications";
 import { resolveComponentApplicationReferences } from "@/data/applicationComponentRelations";
 import {

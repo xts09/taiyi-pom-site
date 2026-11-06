@@ -22,10 +22,10 @@ const readProjectFile = (path) =>
 
 test("gates independent Component density capabilities to the exact reviewed family", () => {
   const pageSource = readProjectFile(
-    "src/app/(en)/components/[slug]/DetailedComponentSolution.tsx",
+    "src/components/component-solutions/DetailedComponentSolution.tsx",
   );
   const styleSource = readProjectFile(
-    "src/app/(en)/components/ComponentSolutions.module.css",
+    "src/components/component-solutions/ComponentSolutions.module.css",
   );
 
   const registryBody = pageSource.match(

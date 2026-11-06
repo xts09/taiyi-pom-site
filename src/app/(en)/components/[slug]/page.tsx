@@ -24,8 +24,8 @@ import {
   createPageMetadata,
   createWebPageJsonLd,
 } from "@/lib/seo";
-import { DetailedComponentSolution } from "./DetailedComponentSolution";
-import styles from "../ComponentSolutions.module.css";
+import { DetailedComponentSolution } from "@/components/component-solutions/DetailedComponentSolution";
+import styles from "@/components/component-solutions/ComponentSolutions.module.css";
 
 type ComponentSolutionPageProps = {
   params: Promise<{

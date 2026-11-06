@@ -1186,6 +1186,29 @@ paths instead of rendering a duplicate floating shortcut.
 below shared navigation layers, and do not replace it with a permanently
 expanded stack of contact icons.
 
+## Component-Solution Family — Shared Composition
+
+**Owners:**
+
+- `src/components/component-solutions/DetailedComponentSolution.tsx` owns the
+  reusable detail composition and its existing precision-gear delegation.
+- `src/components/component-solutions/types.ts` owns the presentation contract
+  shared with `PrecisionGearLanding.tsx`, without importing either renderer.
+- `src/components/component-solutions/ComponentSolutions.module.css` owns the
+  existing family styles used by component directories/details, application
+  entry cards, and material/gear case-study compositions.
+
+English and localized routes supply data, metadata and route parameters to
+these shared owners. Shared renderers and styles must not depend on a route's
+private implementation. The family's CSS declarations, composition, public
+routes and inquiry destinations remain unchanged by the ownership migration.
+
+`tests/componentBoundaries.test.mjs` checks imports from `src/components/`
+into `src/app/`, including type imports. About and Contact retain two explicit
+page-stylesheet exceptions for their localized wrappers; migrate those with
+their own visual acceptance before removing the exceptions. New reusable
+components belong under `src/components/`.
+
 ## Pattern-Only Compositions
 
 The following must share tokens and primitives but remain domain compositions:

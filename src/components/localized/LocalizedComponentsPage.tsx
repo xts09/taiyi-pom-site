@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import styles from "@/app/(en)/components/ComponentSolutions.module.css";
+import styles from "@/components/component-solutions/ComponentSolutions.module.css";
 import { PageHero } from "@/components/PageHero";
 import { SectionIntro } from "@/components/SectionIntro";
 import { Button } from "@/components/ui/button";

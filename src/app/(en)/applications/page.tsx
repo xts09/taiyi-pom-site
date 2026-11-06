@@ -15,7 +15,7 @@ import {
   createPageMetadata,
 } from "@/lib/seo";
 import { getLanguageAlternates } from "@/i18n/releaseManifest";
-import componentStyles from "@/app/(en)/components/ComponentSolutions.module.css";
+import componentStyles from "@/components/component-solutions/ComponentSolutions.module.css";
 
 const applicationsTitle = "Engineering Plastic Applications | Taiyi Polymer";
 const applicationsDescription =

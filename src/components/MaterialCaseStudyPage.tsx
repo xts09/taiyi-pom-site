@@ -7,7 +7,7 @@ import { getLanguageAlternates, getLocalizedHref } from "@/i18n/releaseManifest"
 import { createContactHref } from "@/lib/contactContext";
 import { createBreadcrumbJsonLd, createPageMetadata, createWebPageJsonLd } from "@/lib/seo";
 import { serializeJsonLd } from "@/lib/jsonLd";
-import shared from "@/app/(en)/components/ComponentSolutions.module.css";
+import shared from "@/components/component-solutions/ComponentSolutions.module.css";
 import styles from "./GearEnduranceCasePage.module.css";
 
 type Props = { study: GlassFiberCaseStudy; localeSegment?: "zh" };

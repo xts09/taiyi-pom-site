@@ -234,7 +234,7 @@ test("uses reviewed localized owner names and locale-aware destinations", () => 
 test("keeps every B2 owner set inside its existing direction block", () => {
   const source = readFileSync(
     new URL(
-      "../src/app/(en)/components/[slug]/DetailedComponentSolution.tsx",
+      "../src/components/component-solutions/DetailedComponentSolution.tsx",
       import.meta.url,
     ),
     "utf8",
