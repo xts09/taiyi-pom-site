@@ -582,7 +582,7 @@
   max-width: 38rem;
   margin: 0;
   color: var(--ds-foreground-muted);
-  font-size: var(--ds-text-base);
+  font-size: var(--ds-text-md);
   line-height: 1.65;
 }
 
@@ -1034,7 +1034,7 @@
   max-width: 76rem;
   margin: var(--ds-space-3) 0 0;
   color: var(--ds-foreground-primary);
-  font-size: var(--ds-text-base);
+  font-size: var(--ds-text-md);
   font-weight: var(--ds-font-weight-medium);
   line-height: 1.6;
 }
@@ -1069,13 +1069,21 @@
 
 .technicalTrigger {
   display: grid;
-  grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: var(--ds-space-5);
   align-items: center;
   width: 100%;
   padding: var(--ds-space-6) var(--ds-space-8);
   border-radius: 0;
   text-decoration: none;
+}
+
+.technicalTrigger > :global([data-slot="accordion-label"]) {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: var(--ds-space-5);
+  align-items: center;
+  max-width: none;
 }
 
 .technicalTrigger:hover {
@@ -1091,6 +1099,7 @@
 
 .technicalTriggerCopy {
   display: grid;
+  min-width: 0;
   gap: var(--ds-space-2);
 }
 
@@ -1128,7 +1137,7 @@
 }
 
 .technicalGroups h3 {
-  font-size: var(--ds-text-base);
+  font-size: var(--ds-text-md);
   line-height: 1.25;
 }
 
@@ -1516,9 +1525,13 @@
   }
 
   .technicalTrigger {
-    grid-template-columns: 1.75rem minmax(0, 1fr) auto;
     gap: var(--ds-space-3);
     padding: var(--ds-space-5) var(--ds-space-6);
+  }
+
+  .technicalTrigger > :global([data-slot="accordion-label"]) {
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    gap: var(--ds-space-3);
   }
 
   .technicalTriggerCopy small {

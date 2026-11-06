@@ -289,6 +289,11 @@ Its route owner is `src/app/(en)/design-system/engineering-gf/page.tsx`.
 This preview allows component regression checks while the production route's
 release gate remains closed. It has the same development and indexing guards.
 
+The spacing specimens include the compact 20px step from `--ds-space-5`.
+Body typography uses `--ds-text-md`; foreground and rule consumers use the
+canonical `--ds-foreground-*` and `--ds-border-subtle` roles. The design-token
+checks cover registered references in both `tokens.css` and source CSS consumers.
+
 **Coverage:** semantic foreground/background pairs, type/spacing/radius,
 primary/secondary/inverse actions, disabled and long-label cases, native field
 controls, working Radix disclosures, standard/soft/evidence surfaces, and
@@ -423,7 +428,7 @@ results; `src/data/technicalDataSearch.ts` owns the ordered result groups and
 
 **Current consumers:** `EngineeringGfLandingPage`, the English/Chinese
 `PrecisionGearLanding`, and the mobile article directory in
-`ResourceArticleSidebar`. Material-range and Resource FAQ
+`ResourceArticleSidebar`, plus the component-solution details. Material-range and Resource FAQ
 compositions retain separate implementations and are migration candidates.
 The development component acceptance page also uses this primitive.
 
@@ -1202,6 +1207,13 @@ English and localized routes supply data, metadata and route parameters to
 these shared owners. Shared renderers and styles must not depend on a route's
 private implementation. The family's CSS declarations, composition, public
 routes and inquiry destinations remain unchanged by the ownership migration.
+
+Numbered technical disclosures use the shared Accordion slots: the trigger
+arranges its label and indicator, while the label arranges the index and copy.
+The family stylesheet owns these two nested grids and the responsive insets.
+The `/design-system` disclosures section includes this actual composition;
+verify a readable title/summary column and keyboard open/close at desktop and
+mobile widths alongside a real component-solution page.
 
 `tests/componentBoundaries.test.mjs` checks imports from `src/components/`
 into `src/app/`, including type imports. About and Contact retain two explicit

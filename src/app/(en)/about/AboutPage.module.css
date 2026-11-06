@@ -3,7 +3,7 @@
   --about-mobile-heading-body-gap: 1.25rem;
   --about-mobile-content-visual-gap: 1.75rem;
   overflow: clip;
-  color: var(--ds-text-primary);
+  color: var(--ds-foreground-primary);
   background: var(--ds-background-canvas);
 }
 
@@ -55,7 +55,7 @@
 .heroInner {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: var(--ds-grid-gutter);
+  gap: var(--ds-space-6);
   align-items: end;
   padding-block: clamp(5rem, 10vh, 7.5rem) clamp(3rem, 7vh, 5rem);
 }
@@ -166,7 +166,7 @@
 .sectionHeading > p:last-child:not(.eyebrow) {
   max-width: 43rem;
   margin-top: 1.5rem;
-  color: var(--ds-text-secondary);
+  color: var(--ds-foreground-muted);
   font-size: 1.05rem;
   line-height: 1.75;
 }
@@ -178,7 +178,7 @@
 .identityGrid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: var(--ds-grid-gutter);
+  gap: var(--ds-space-6);
   align-items: center;
 }
 
@@ -192,7 +192,7 @@
   gap: 1.25rem;
   max-width: 38rem;
   margin-top: 1.5rem;
-  color: var(--ds-text-secondary);
+  color: var(--ds-foreground-muted);
   font-size: 1.06rem;
   line-height: 1.8;
 }
@@ -229,7 +229,7 @@
 .globalGrid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: var(--ds-grid-gutter);
+  gap: var(--ds-space-6);
 }
 
 .storyGrid > .sectionHeading,
@@ -245,7 +245,7 @@
   position: relative;
   grid-column: 7 / -1;
   list-style: none;
-  border-top: 1px solid var(--ds-border-default);
+  border-top: 1px solid var(--ds-border-subtle);
 }
 
 .timeline::before {
@@ -264,7 +264,7 @@
   grid-template-columns: 7rem 1fr;
   gap: 1.5rem;
   padding: 2rem 0 2rem 2rem;
-  border-bottom: 1px solid var(--ds-border-default);
+  border-bottom: 1px solid var(--ds-border-subtle);
 }
 
 .timeline li > span {
@@ -296,7 +296,7 @@
 .timeline p,
 .workflowList p {
   margin-top: 0.65rem;
-  color: var(--ds-text-secondary);
+  color: var(--ds-foreground-muted);
   line-height: 1.7;
 }
 
@@ -312,6 +312,10 @@
 
 .focus .sectionHeading {
   margin-bottom: 2.5rem;
+}
+
+.focus .sectionHeading > p:last-child:not(.eyebrow) {
+  color: var(--ds-foreground-on-dark-muted);
 }
 
 .focusList {
@@ -394,7 +398,7 @@
 
 .metricRail {
   margin-top: 2.75rem;
-  border-block: 1px solid var(--ds-border-default);
+  border-block: 1px solid var(--ds-border-subtle);
 }
 
 .metricRail :global([data-slot="metric-item"]) {
@@ -446,7 +450,7 @@
 
 .workflowList li + li {
   padding-top: 2rem;
-  border-top: 1px solid var(--ds-border-default);
+  border-top: 1px solid var(--ds-border-subtle);
 }
 
 .workflowList li > span {
@@ -469,7 +473,7 @@
 .peopleGrid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: var(--ds-grid-gutter);
+  gap: var(--ds-space-6);
   align-items: stretch;
 }
 
@@ -560,7 +564,7 @@
 .documentTags span {
   padding: 0.45rem 0.7rem;
   color: var(--ds-color-cobalt-700);
-  border: 1px solid var(--ds-border-default);
+  border: 1px solid var(--ds-border-subtle);
   border-radius: 999px;
   background: var(--ds-background-canvas);
   font-size: 0.7rem;
@@ -572,15 +576,15 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   margin-top: 2.75rem;
-  border-top: 1px solid var(--ds-border-default);
-  border-left: 1px solid var(--ds-border-default);
+  border-top: 1px solid var(--ds-border-subtle);
+  border-left: 1px solid var(--ds-border-subtle);
 }
 
 .credentialGrid article {
   min-height: 15rem;
   padding: 1.5rem;
-  border-right: 1px solid var(--ds-border-default);
-  border-bottom: 1px solid var(--ds-border-default);
+  border-right: 1px solid var(--ds-border-subtle);
+  border-bottom: 1px solid var(--ds-border-subtle);
   background: var(--ds-background-canvas);
 }
 
@@ -593,7 +597,7 @@
 }
 
 .credentialGrid article > p {
-  color: var(--ds-text-secondary);
+  color: var(--ds-foreground-muted);
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -643,7 +647,7 @@
 
 .routeList {
   grid-column: 7 / -1;
-  border-top: 1px solid var(--ds-border-default);
+  border-top: 1px solid var(--ds-border-subtle);
 }
 
 .routeList > div {
@@ -651,7 +655,7 @@
   grid-template-columns: 1fr 1.2fr;
   gap: 1.5rem;
   padding-block: 1.25rem;
-  border-bottom: 1px solid var(--ds-border-default);
+  border-bottom: 1px solid var(--ds-border-subtle);
 }
 
 .routeList dt {
@@ -665,7 +669,7 @@
 }
 
 .routeList dd {
-  color: var(--ds-text-secondary);
+  color: var(--ds-foreground-muted);
 }
 
 .finalCta {

@@ -39,6 +39,7 @@ import { NavigationShowcase } from "./NavigationShowcase";
 import { ShowcaseNavigation } from "./ShowcaseNavigation";
 import { showcaseSections, type PreviewConfig } from "./showcase-config";
 
+import componentSolutionStyles from "@/components/component-solutions/ComponentSolutions.module.css";
 import styles from "./ComponentShowcase.module.css";
 
 const colorPairs = [
@@ -114,7 +115,7 @@ export async function ComponentShowcase({ preview }: { preview: PreviewConfig })
             <div>
               <SpecLabel>间距 / 4px 基准</SpecLabel>
               <div className={styles.spacingScale}>
-                {[2, 3, 4, 6, 8, 12].map((step) => <div key={step}><span style={{ width: `var(--ds-space-${step})` }} /><code>{step * 4}px</code></div>)}
+                {[2, 3, 4, 5, 6, 8, 12].map((step) => <div key={step}><span style={{ width: `var(--ds-space-${step})` }} /><code>{step * 4}px</code></div>)}
               </div>
             </div>
             <div>
@@ -228,6 +229,23 @@ export async function ComponentShowcase({ preview }: { preview: PreviewConfig })
               <AccordionContent>禁用示例。</AccordionContent>
             </AccordionItem>
           </Accordion>
+          <div className={styles.accordionLayout}>
+            <SpecLabel>组件方案 / 序号、说明与共享开合指示</SpecLabel>
+            <Accordion type="single" collapsible className={componentSolutionStyles.technicalAccordion}>
+              <AccordionItem value="component-criteria" className={componentSolutionStyles.technicalItem}>
+                <AccordionTrigger className={componentSolutionStyles.technicalTrigger}>
+                  <span className={componentSolutionStyles.technicalIndex}>01</span>
+                  <span className={componentSolutionStyles.technicalTriggerCopy}>
+                    <strong>使用条件与技术资料 / Operating criteria</strong>
+                    <small>根据零件图纸、当前材料和使用条件，讨论候选材料及验证需求。</small>
+                  </span>
+                </AccordionTrigger>
+                <AccordionContent className={componentSolutionStyles.technicalContent}>
+                  当前材料、零件尺寸与介质信息有助于明确下一步讨论内容。
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
+          </div>
           <div className={styles.consumerLinks}>
             <SpecLabel>真实页面组合 / 查看共享折叠的使用效果</SpecLabel>
             <Button variant="secondary" size="form" asChild>
