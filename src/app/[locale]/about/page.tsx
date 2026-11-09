@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
-import styles from "@/app/(en)/about/AboutPage.module.css";
+import styles from "@/components/about/AboutPage.module.css";
 import { LocalizedAboutPage } from "@/components/localized/LocalizedAboutPage";
 import { getLocalizedLocale } from "@/i18n/config";
 import { translateExpandedContent } from "@/i18n/expandedLocaleContent";

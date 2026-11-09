@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { SectionIntro } from "@/components/SectionIntro";
 import { ApplicationGradeText } from "@/components/ApplicationGradeText";
+import { ContactDirectEmailLink } from "@/components/ContactDirectEmailLink";
 import {
   Accordion,
   AccordionContent,
@@ -40,6 +41,8 @@ import { ShowcaseNavigation } from "./ShowcaseNavigation";
 import { showcaseSections, type PreviewConfig } from "./showcase-config";
 
 import componentSolutionStyles from "@/components/component-solutions/ComponentSolutions.module.css";
+import aboutStyles from "@/components/about/AboutPage.module.css";
+import contactStyles from "@/components/ContactPage.module.css";
 import styles from "./ComponentShowcase.module.css";
 
 const colorPairs = [
@@ -147,6 +150,14 @@ export async function ComponentShowcase({ preview }: { preview: PreviewConfig })
               <Button variant="inverse" size="form" type="button">查看应用案例<ArrowRight data-icon="inline-end" /></Button>
               <SpecLabel>Disabled / 禁用</SpecLabel>
               <Button variant="inverse" size="form" type="button" disabled>查看应用案例<ArrowRight data-icon="inline-end" /></Button>
+              <SpecLabel>Secondary / 制造入口的玻璃表面</SpecLabel>
+              <Button asChild variant="secondary" size="form" className={aboutStyles.heroSecondaryAction}>
+                <Link href={`${getLocalizedHref("/about", preview.localeSegment)}#manufacturing`}>查看制造能力</Link>
+              </Button>
+              <SpecLabel>Secondary / 联系页邮件入口</SpecLabel>
+              <div className={contactStyles.emailTheme}>
+                <ContactDirectEmailLink initialContext={{}} copy={messages.Contact.directEmail} label={messages.Contact.sales.emailDirectly} />
+              </div>
             </Card>
           </div>
           <div className={styles.edgeExample}>

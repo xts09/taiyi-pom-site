@@ -152,7 +152,7 @@ test("only the below-fold application scene loses eager image priority", () => {
     /<Image\s+src=\{publicPath\(visualAssets\.scene\)\}[\s\S]*?\/>/,
   )?.[0];
   const pomHeroSource = readProjectFile("src/components/PomLandingPage.tsx");
-  const aboutHeroSource = readProjectFile("src/app/(en)/about/AboutSections.tsx");
+  const aboutHeroSource = readProjectFile("src/components/about/AboutSections.tsx");
 
   assert.ok(sceneImage);
   assert.doesNotMatch(sceneImage, /\bpriority\b/);
@@ -162,7 +162,7 @@ test("only the below-fold application scene loses eager image priority", () => {
 
 test("About Material Focus exposes a token-backed keyboard focus ring", () => {
   const aboutStyles = readProjectFile(
-    "src/app/(en)/about/AboutPage.module.css",
+    "src/components/about/AboutPage.module.css",
   );
   const focusRules = [
     ...aboutStyles.matchAll(/\.focusRow:focus-visible\s*\{([^}]*)\}/g),

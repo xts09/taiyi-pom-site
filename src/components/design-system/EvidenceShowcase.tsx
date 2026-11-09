@@ -1,9 +1,11 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
 import { DocumentCard } from "@/components/DocumentCard";
 import { MediaFigure } from "@/components/MediaFigure";
 import { MetricGroup } from "@/components/MetricGroup";
+import { Button } from "@/components/ui/button";
 import { certifications, companyFigures } from "@/data/company";
 import type { SiteMessages } from "@/i18n/types";
 import { getLocalizedHref } from "@/i18n/releaseManifest";
@@ -79,6 +81,11 @@ export function EvidenceShowcase({ messages, preview }: { messages: SiteMessages
             actionLabel={<>{messages.Home.hero.contactAction}<ArrowUpRight aria-hidden="true" size={16} /></>}
           />
         </div>
+      </div>
+      <div className={styles.consumerLinks}>
+        <span className={styles.specLabel}>真实页面组合</span>
+        <Button asChild variant="secondary" size="form"><Link href={getLocalizedHref("/about", preview.localeSegment)}>查看公司页面</Link></Button>
+        <Button asChild variant="secondary" size="form"><Link href={getLocalizedHref("/contact", preview.localeSegment)}>查看询盘页面</Link></Button>
       </div>
     </>
   );

@@ -8,19 +8,6 @@ import ts from "typescript";
 const sourceRoot = fileURLToPath(new URL("../src/", import.meta.url));
 const appRoot = resolve(sourceRoot, "app");
 
-// These page-specific styles still serve their localized page wrappers. Migrate
-// them with their own visual acceptance before removing the exceptions.
-const existingPageStyles = new Map([
-  [
-    resolve(sourceRoot, "components/localized/LocalizedAboutPage.tsx"),
-    resolve(appRoot, "(en)/about/AboutPage.module.css"),
-  ],
-  [
-    resolve(sourceRoot, "components/ContactPage.tsx"),
-    resolve(appRoot, "(en)/contact/ContactPage.module.css"),
-  ],
-]);
-
 function componentFiles(directory) {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     const path = resolve(directory, entry.name);
@@ -44,9 +31,8 @@ test("shared components do not depend on route-owned implementations", () => {
       if (!target) continue;
       const routePath = relative(appRoot, target);
       if (routePath.startsWith("..") || isAbsolute(routePath)) continue;
-      if (existingPageStyles.get(file) === target) continue;
       violations.push(`${relative(sourceRoot, file)} -> ${specifier}`);
     }
   }
-  assert.deepEqual(violations, [], "Move reusable implementations into src/components; page-specific style exceptions are explicit above.");
+  assert.deepEqual(violations, [], "Move reusable implementations and their styles into src/components.");
 });

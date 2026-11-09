@@ -84,7 +84,7 @@ test("retired unsupported intents stay out of production producers", () => {
 
 test("About keeps manufacturing specific and broad material handoffs distinct", () => {
   for (const path of [
-    "src/app/(en)/about/AboutSections.tsx",
+    "src/components/about/AboutSections.tsx",
     "src/components/localized/LocalizedAboutPage.tsx",
   ]) {
     const aboutCalls = extractContactCalls(readSource(path)).filter(

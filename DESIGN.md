@@ -125,6 +125,8 @@ components:
     rounded: "{rounded.tight}"
     padding: "0.8rem 1.15rem"
     height: "3rem"
+    contextualColorRoles: "--ds-button-secondary-*"
+    contextualThemes: ["about-hero", "contact-email"]
   input-field:
     backgroundColor: "{colors.polymer-white}"
     textColor: "{colors.industrial-ink}"
@@ -558,6 +560,14 @@ stay owned by the production Header.
 - **Secondary:** White or transparent neutral surface with a quiet border and industrial-ink text. On dark backgrounds, use a controlled translucent fill and on-dark text.
 - **Hover / Active:** One-pixel lift on hover and subtle press on active. Do not resize or wrap.
 - **Focus:** Visible cobalt or technical-cyan outline with a clear offset.
+
+Family-owned secondary color themes set the registered
+`--ds-button-secondary-*` roles; Button continues to own geometry, interaction
+states and focus. About's manufacturing action keeps its translucent glass
+and existing 10px backdrop blur. Contact's email theme keeps its quiet border
+and translucent fill on the dark sidebar. These themes do not require global
+CTA aliases or `!important` color overrides; inspect them on the real pages
+and `/design-system#actions`.
 
 #### Action Intent And Labels
 

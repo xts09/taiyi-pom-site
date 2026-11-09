@@ -86,10 +86,10 @@ test("retired grade cross-reference route is absent while technical search remai
   assert.ok(technicalSearchPage.includes('eyebrow="Suggested PLATFORM grade"'));
 });
 
-test("contact layout stays locally owned without override escalation", () => {
-  const contactPage = readProjectFile("src/app/(en)/contact/page.tsx");
+test("contact layout stays with its shared page owner without override escalation", () => {
+  const contactPage = readProjectFile("src/components/ContactPage.tsx");
   const contactStyles = readProjectFile(
-    "src/app/(en)/contact/ContactPage.module.css",
+    "src/components/ContactPage.module.css",
   );
 
   assert.doesNotMatch(contactStyles, /!important\b/);

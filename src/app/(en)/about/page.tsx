@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { AboutPageContent } from "@/app/(en)/about/AboutSections";
+import { AboutPageContent } from "@/components/about/AboutSections";
 import {
   availableDocuments,
   certifications,
@@ -18,7 +18,7 @@ import {
   organizationJsonLd,
   siteName,
 } from "@/lib/seo";
-import styles from "./AboutPage.module.css";
+import styles from "@/components/about/AboutPage.module.css";
 
 const aboutDescription =
   "Taiyi Polymer is the international brand of Jiangsu Taiyi Nano Technology Co., Ltd., focused on modified POM and selected engineering compounds.";

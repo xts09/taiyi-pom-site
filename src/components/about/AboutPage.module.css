@@ -109,15 +109,16 @@
 }
 
 .heroSecondaryAction {
-  border-color: rgb(255 255 255 / 42%) !important;
-  color: #fff !important;
-  background: rgb(255 255 255 / 8%) !important;
+  --ds-button-secondary-border: rgb(255 255 255 / 42%);
+  --ds-button-secondary-border-hover: rgb(255 255 255 / 72%);
+  --ds-button-secondary-fg: var(--ds-foreground-on-dark);
+  --ds-button-secondary-fg-hover: var(--ds-foreground-on-dark);
+  --ds-button-secondary-bg: rgb(255 255 255 / 8%);
   backdrop-filter: blur(10px);
 }
 
 .heroSecondaryAction:hover {
-  border-color: rgb(255 255 255 / 72%) !important;
-  background: rgb(255 255 255 / 14%) !important;
+  --ds-button-secondary-bg: rgb(255 255 255 / 14%);
 }
 
 .heroCaption {

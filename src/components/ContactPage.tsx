@@ -25,7 +25,7 @@ import {
   createWebPageJsonLd,
   siteUrl,
 } from "@/lib/seo";
-import styles from "@/app/(en)/contact/ContactPage.module.css";
+import styles from "./ContactPage.module.css";
 
 type ContactPageProps = {
   messages: ContactMessages;
@@ -212,7 +212,7 @@ export async function ContactPage({
               </ul>
             </div>
 
-            <div className="contact-direct-links">
+            <div className={`contact-direct-links ${styles.emailTheme}`}>
               <ContactDirectEmailLink
                 initialContext={contactContext}
                 copy={messages.directEmail}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
 import {
   buildContactDirectEmailHref,
   contactContextChangeEvent,
@@ -46,5 +47,9 @@ export function ContactDirectEmailLink({
     };
   }, [copy, initialContext]);
 
-  return <a href={href} className="cta-secondary px-6 py-3 text-sm">{label}</a>;
+  return (
+    <Button asChild variant="secondary" size="form">
+      <a href={href}>{label}</a>
+    </Button>
+  );
 }

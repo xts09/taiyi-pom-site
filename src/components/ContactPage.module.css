@@ -1,10 +1,14 @@
+.page,
+.emailTheme {
+  --contact-on-dark: var(--ds-color-white);
+  --contact-link: #9ad7ff;
+}
+
 .page {
   --contact-muted: var(--ds-color-slate-700);
   --contact-accent: var(--ds-color-cobalt-600);
   --contact-rule: var(--ds-border-subtle);
   --contact-dark-rule: rgba(213, 232, 244, 0.16);
-  --contact-on-dark: var(--ds-color-white);
-  --contact-link: #9ad7ff;
   --contact-night: var(--ds-color-ink-950);
   min-height: 100vh;
   background: #f4f7f8;
@@ -162,15 +166,16 @@
   padding: 1.15rem clamp(1.35rem, 2.5vw, 2rem) clamp(1.35rem, 2.5vw, 2rem);
 }
 
-.identity :global(.contact-direct-links .cta-secondary) {
-  border-color: color-mix(in srgb, var(--contact-link) 45%, transparent);
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--contact-on-dark);
+.emailTheme {
+  --ds-button-secondary-border: color-mix(in srgb, var(--contact-link) 45%, transparent);
+  --ds-button-secondary-border-hover: var(--contact-link);
+  --ds-button-secondary-bg: rgba(255, 255, 255, 0.06);
+  --ds-button-secondary-fg: var(--contact-on-dark);
+  --ds-button-secondary-fg-hover: var(--contact-on-dark);
 }
 
-.identity :global(.contact-direct-links .cta-secondary:hover) {
-  border-color: var(--contact-link);
-  background: color-mix(in srgb, var(--contact-link) 12%, transparent);
+.emailTheme :global([data-slot="button"]:hover) {
+  --ds-button-secondary-bg: color-mix(in srgb, var(--contact-link) 12%, transparent);
 }
 
 .formPanel :global(.contact-required-note) {

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import styles from "@/app/(en)/about/AboutPage.module.css";
+import styles from "@/components/about/AboutPage.module.css";
 import { MetricGroup } from "@/components/MetricGroup";
 import { ValueText } from "@/components/UnitText";
 import { Button } from "@/components/ui/button";

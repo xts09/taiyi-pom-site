@@ -55,8 +55,10 @@ The registry was derived from all current route families:
 
 ## Company Family Composition — Pattern Only
 
-**Owner:** `src/app/(en)/about/AboutSections.tsx` and
-`src/app/(en)/about/AboutPage.module.css`.
+**Owners:** `src/components/about/AboutSections.tsx` owns the English
+composition; `src/components/about/AboutPage.module.css` owns the shared
+English/localized family styling. `LocalizedAboutPage.tsx` retains its
+translated content composition. Route files own metadata and locale gates.
 
 **Composition:** image-led hero, overlapping identity plate, open company
 metric rail, manufacturing evidence, credential proof, then one inquiry.
@@ -133,8 +135,10 @@ spacing, not the arrangement inside every section.
 - `link` — textual navigation action.
 - `destructive` — reserved for real destructive actions, not brand emphasis.
 
-**Legacy families to migrate:** `.cta-primary`, `.cta-secondary`,
-`heroPrimaryAction`, `heroSecondaryAction`, and `inquiryAction`.
+**Remaining global CTA aliases:** `.cta-primary` and `.cta-secondary` in
+`HomePage.tsx` and `NotFoundContent.tsx`. Page-specific class names alone do
+not identify an alternate action primitive; inspect whether they delegate to
+Button and whether they override its visual properties.
 
 **Migration status:** all `recommendation` ActionPanel actions now use the
 verified `inverse` link-button variant across product, application, POM landing,
@@ -155,6 +159,12 @@ shares Button ownership without adopting the larger recommendation-panel
 geometry.
 The Resources index Hero uses its cyan/glass variants while
 `.resource-index-actions` remains only the responsive layout container.
+About's manufacturing action and Contact's direct-email action theme the
+existing secondary color roles in their family stylesheets. About preserves
+its translucent glass and 10px backdrop blur; Contact's `emailTheme` retains
+the dark-panel base/hover colors. They use canonical Button geometry, states
+and focus, without `!important` color overrides or a global CTA alias. The
+actual themes and mail component are represented on `/design-system#actions`.
 Shared Button focus styling is owned by `button.module.css` and must remain
 visibly distinct on both light and dark surfaces.
 
@@ -1133,7 +1143,8 @@ actions, navigation, and legal information on every route.
 
 ### Contact Inquiry Context And Diagnostics
 
-`ContactPage.tsx` owns the translated form/sidebar composition.
+`ContactPage.tsx` and its colocated `ContactPage.module.css` own the translated
+form/sidebar composition and the direct-email secondary color theme.
 `ContactInquiryForm.tsx` owns field state, explicit context clearing and the
 server-delivery/fallback behavior. `ContactDirectEmailLink.tsx` owns only the
 dedicated sidebar draft link, using `contactContext.ts` to compose its href
@@ -1216,10 +1227,10 @@ verify a readable title/summary column and keyboard open/close at desktop and
 mobile widths alongside a real component-solution page.
 
 `tests/componentBoundaries.test.mjs` checks imports from `src/components/`
-into `src/app/`, including type imports. About and Contact retain two explicit
-page-stylesheet exceptions for their localized wrappers; migrate those with
-their own visual acceptance before removing the exceptions. New reusable
-components belong under `src/components/`.
+into `src/app/`, including type and stylesheet imports. It has no route-style
+exceptions. Shared About and Contact styling belongs beside the component
+owners; route wrappers import that presentation layer. New reusable components
+belong under `src/components/`.
 
 ## Pattern-Only Compositions
 

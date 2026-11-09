@@ -1261,11 +1261,21 @@ evidence and technical boundaries remain valid.
 
 - Build trust through factory capability, production scale, testing/document support, and real imagery.
 - Avoid generic corporate storytelling unless it is backed by concrete evidence.
+- Presentation ownership was consolidated locally on 2026-11-09: the English
+  composition lives in `src/components/about/AboutSections.tsx`, with family
+  styling shared by the English and localized routes. Metadata, locale gates
+  and the translated content composition retain their existing route/content
+  owners.
 
 ### Contact
 
 - Help users prepare a useful inquiry: material, part function, application environment, required documents, processing method, and target properties.
 - Confirmation and error states should be clear, calm, and professional.
+- The shared Contact composition owns its colocated stylesheet. Its direct-email
+  draft link uses Button with the family-owned dark secondary color theme;
+  query/hash context, explicit context clearing and delivery behavior retain
+  their existing owners. This is a local presentation consolidation dated
+  2026-11-09, not a change to inquiry or release policy.
 - Marketing attribution is optional. Browser storage denial or storage-operation
   errors must not prevent inquiry submission or consent revocation; unavailable
   attribution is represented as `null` in the existing inquiry payload.
