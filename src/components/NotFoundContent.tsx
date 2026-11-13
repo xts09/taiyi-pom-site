@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
 import type {
   LocalizedUrlSegment,
   MessageLocale,
@@ -52,12 +53,30 @@ type NotFoundContentProps = {
   localeSegment?: LocalizedUrlSegment;
 };
 
-export function NotFoundContent({
+export function NotFoundActions({
   locale = "en",
   localeSegment,
 }: NotFoundContentProps) {
   const copy = notFoundCopy[locale];
   const routePrefix = localeSegment ? `/${localeSegment}` : "";
+
+  return (
+    <div className="mt-8 flex flex-wrap gap-4" lang={locale}>
+      <Button asChild variant="primary" size="form">
+        <Link href={`${routePrefix}/products`}>{copy.browseMaterials}</Link>
+      </Button>
+      <Button asChild variant="secondary" size="form">
+        <Link href={`${routePrefix}/contact`}>{copy.discussApplication}</Link>
+      </Button>
+    </div>
+  );
+}
+
+export function NotFoundContent({
+  locale = "en",
+  localeSegment,
+}: NotFoundContentProps) {
+  const copy = notFoundCopy[locale];
 
   return (
     <main className="text-slate-900">
@@ -70,20 +89,7 @@ export function NotFoundContent({
           <p className="mt-5 max-w-2xl text-base leading-7 text-slate-200">
             {copy.body}
           </p>
-          <div className="mt-8 flex flex-wrap gap-4">
-            <Link
-              href={`${routePrefix}/products`}
-              className="cta-primary px-6 py-3 text-sm"
-            >
-              {copy.browseMaterials}
-            </Link>
-            <Link
-              href={`${routePrefix}/contact`}
-              className="cta-secondary px-6 py-3 text-sm"
-            >
-              {copy.discussApplication}
-            </Link>
-          </div>
+          <NotFoundActions locale={locale} localeSegment={localeSegment} />
         </div>
       </section>
     </main>

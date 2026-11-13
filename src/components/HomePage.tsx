@@ -92,7 +92,7 @@ export function HomePage({
                   <Button
                     asChild
                     size="lg"
-                    className="cta-primary hero-cta-primary h-auto"
+                    className="hero-cta-primary h-auto"
                   >
                     <Link href="#entry-points">
                       {taskFirstMessages.core.allFamiliesAction}

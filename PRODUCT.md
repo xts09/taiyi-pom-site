@@ -1257,6 +1257,17 @@ evidence and technical boundaries remain valid.
 - Make technical-data-sheet access easy to find from navigation, resources, products, and contact.
 - Accordions, filters, and guide explorers are acceptable when they reduce scanning effort.
 
+### Missing-Page Recovery — Local Implementation, 2026-11-13
+
+- `NotFoundContent.tsx` retains the existing five-language recovery copy and
+  localized Products / Contact destinations. Its `NotFoundActions` composition
+  now uses shared Button primary/secondary controls with form sizing and focus
+  states, also represented on the internal acceptance page.
+- The global `.cta-primary` / `.cta-secondary` aliases were retired after the
+  remaining Home and missing-page consumers were cleared. Home retains its
+  existing Hero appearance, layout and actions. Route handling, metadata and
+  noindex policy retain their existing owners.
+
 ### About
 
 - Build trust through factory capability, production scale, testing/document support, and real imagery.

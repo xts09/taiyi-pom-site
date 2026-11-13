@@ -569,6 +569,11 @@ and translucent fill on the dark sidebar. These themes do not require global
 CTA aliases or `!important` color overrides; inspect them on the real pages
 and `/design-system#actions`.
 
+The former global `.cta-primary` / `.cta-secondary` aliases are retired.
+Missing-page recovery uses the shared primary/secondary Button pair and
+48px form sizing, with its actual localized actions on the acceptance page.
+The Home Hero retains its existing family-specific action styling.
+
 #### Action Intent And Labels
 
 Use one label for one recurring intent across every route:

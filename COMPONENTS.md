@@ -135,9 +135,13 @@ spacing, not the arrangement inside every section.
 - `link` — textual navigation action.
 - `destructive` — reserved for real destructive actions, not brand emphasis.
 
-**Remaining global CTA aliases:** `.cta-primary` and `.cta-secondary` in
-`HomePage.tsx` and `NotFoundContent.tsx`. Page-specific class names alone do
-not identify an alternate action primitive; inspect whether they delegate to
+**Global CTA aliases retired:** `.cta-primary` and `.cta-secondary` have no
+remaining owners or consumers. Home's primary action continues to use Button
+with its existing Hero-specific styling; its secondary action remains a plain
+text navigation link. `NotFoundActions` in `NotFoundContent.tsx` owns the actual
+localized recovery pair, using `primary` / `secondary` with `form` sizing. The
+same pair is shown on `/design-system#actions`. Page-specific class names alone
+do not identify an alternate action primitive; inspect whether they delegate to
 Button and whether they override its visual properties.
 
 **Migration status:** all `recommendation` ActionPanel actions now use the

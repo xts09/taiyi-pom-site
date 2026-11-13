@@ -4,6 +4,7 @@ import Link from "next/link";
 import { SectionIntro } from "@/components/SectionIntro";
 import { ApplicationGradeText } from "@/components/ApplicationGradeText";
 import { ContactDirectEmailLink } from "@/components/ContactDirectEmailLink";
+import { NotFoundActions } from "@/components/NotFoundContent";
 import {
   Accordion,
   AccordionContent,
@@ -158,6 +159,10 @@ export async function ComponentShowcase({ preview }: { preview: PreviewConfig })
               <div className={contactStyles.emailTheme}>
                 <ContactDirectEmailLink initialContext={{}} copy={messages.Contact.directEmail} label={messages.Contact.sales.emailDirectly} />
               </div>
+            </Card>
+            <Card variant="evidence" className={styles.actionSpecimen}>
+              <SpecLabel>404 / 返回材料与联系入口</SpecLabel>
+              <NotFoundActions locale={preview.locale} localeSegment={preview.localeSegment} />
             </Card>
           </div>
           <div className={styles.edgeExample}>
