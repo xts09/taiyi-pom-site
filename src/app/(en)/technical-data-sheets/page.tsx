@@ -595,8 +595,7 @@ export default async function TechnicalDataSheetsPage({
                   description={product.description}
                   meta={
                     <>
-                      <span>Preliminary material screening candidate</span>
-                      <span>Compare current TDS and application requirements</span>
+                      <span>Compare both technical data sheets and validate the candidate with molded samples before switching.</span>
                       <span>{technicalDocumentStateLabel(documentState)}</span>
                     </>
                   }

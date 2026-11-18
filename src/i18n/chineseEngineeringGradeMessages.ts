@@ -10,19 +10,19 @@ const familyCopy = {
     label: "PA6 改性材料",
     categoryPath: "/products/categories/pa6-compound",
     environmentNote:
-      "PA6 的吸湿与调湿状态会影响尺寸和力学性能，数据比较与零部件测试需采用一致条件。",
+      "吸湿会影响 PA6 的尺寸和力学性能。比较数据和测试零件时，请保持试样的调湿条件一致。",
   },
   PA66: {
     label: "PA66 改性材料",
     categoryPath: "/products/categories/pa66-compound",
     environmentNote:
-      "PA66 的含水状态、温度和加工历史会影响实际性能，最终认可需基于目标零部件状态。",
+      "评估 PA66 零件的性能时，请记录含水状态、温度和加工历史。",
   },
   PPA: {
     label: "PPA 改性材料",
     categoryPath: "/products/categories/ppa-compound",
     environmentNote:
-      "PPA 需结合长期温度、热循环、含水状态和零部件尺寸要求完成验证。",
+      "验证 PPA 零件尺寸时，请考虑长期使用温度、热循环与含水状态。",
   },
 } as const;
 
@@ -153,7 +153,6 @@ export const createChineseEngineeringGradeCopy = (
     snapshot: {
       aria: `${document.grade} 关键数据概览`,
       title: "牌号数据概览",
-      body: "用于早期比较的目录参考值；数值、单位、标准和测试条件需结合阅读。",
       items: [
         { label: "密度", value: document.density, note: "ISO 1183" },
         {
@@ -180,12 +179,12 @@ export const createChineseEngineeringGradeCopy = (
       properties: "性能数据",
       fit: "材料特点",
       evaluation: "评估路径",
-      notes: "注意事项",
+      notes: "验证条件",
     },
     properties: {
       kicker: "技术依据",
-      title: "用于初筛的完整参考数据",
-      body: "以下数值来自牌号目录。测试结果不能脱离单位、方法、试样状态与实际零部件条件单独使用。",
+      title: "关键性能数据",
+      body: "数值来自牌号目录。比较时请核对单位、测试方法和试样状态。",
       property: "性能",
       value: "数值",
       unit: "单位",
@@ -198,14 +197,12 @@ export const createChineseEngineeringGradeCopy = (
       `${document.family} ${direction.label}方向`,
       fillerText,
       flammabilityText,
-      family.environmentNote,
     ],
     applicationsTitle: "典型评估方向",
     applications: getChineseEngineeringApplications(document),
     evaluation: {
       kicker: "技术评估路径",
-      title: "从目录数据到零部件认可",
-      body: "牌号数据用于缩小候选范围，最终认可需在目标模具、工艺和实际工况下完成。",
+      title: "牌号比对与试模",
       steps: [
         {
           title: "明确零部件要求",
@@ -216,21 +213,21 @@ export const createChineseEngineeringGradeCopy = (
           body: "结合增强体系、流动、收缩、干燥、模具和测试条件比较候选牌号。",
         },
         {
-          title: "完成样品验证",
-          body: "在目标模具和实际零部件上确认尺寸、外观、性能与文件要求。",
+          title: "试模验证",
+          body: "用目标模具试模，检查尺寸、外观和使用性能，并核对所需资料。",
         },
       ],
     },
     notes: {
-      title: "材料评估注意事项",
-      body: `${family.environmentNote} 本页用于初步材料筛选，不构成不经验证的替代、等同或适用性承诺。`,
+      title: "材料验证条件",
+      body: family.environmentNote,
       categoryAction: `查看全部 ${document.family} 牌号`,
     },
     inquiry: {
       eyebrow: "项目评估",
       title: `准备 ${document.grade} 牌号评估`,
-      body: "请提供应用、关键性能、模具阶段、模穴数、尺寸关注点、当前材料或参考牌号、资料需求和预估用量。我们将据此确认数据、样品和验证步骤。",
-      action: "提交牌号评估信息",
+      body: "告诉我们零件用途和最关心的性能。如有现用牌号或模具信息，可一并补充。",
+      action: "申请牌号评估",
     },
     related: {
       kicker: "牌号比较",

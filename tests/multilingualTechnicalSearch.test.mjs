@@ -30,13 +30,14 @@ for (const [locale, data, wear, gear, glass] of locales) {
     assert.equal(normalizeTechnicalDataQuery(`${wear} ${gear}`, data.vocabulary), "wear gear");
   });
 
-  test(`${locale}: filter values and document states preserve catalog semantics`, () => {
+  test(`${locale}: filters, document states and candidate guidance preserve catalog semantics`, () => {
     for (const key of ["contentTypes", "families", "directions"]) {
       assert.deepEqual(data.copy[key].map((item) => item.value), zhTechnicalDataSearchMessages[key].map((item) => item.value));
     }
     assert.deepEqual(Object.keys(data.copy.documentStates), Object.keys(zhTechnicalDataSearchMessages.documentStates));
     assert.doesNotMatch(JSON.stringify(data), /[\u3400-\u9fff]/u);
-    assert.match(data.copy.suggestedBoundary, /équivalence|Gleichwertigkeit|equivalência/);
+    assert.match(data.copy.suggestedEyebrow, /Vorauswahl|Présélection|Pré-seleção/);
+    assert.match(data.copy.suggestedReview, /Musterteil.*vor einem Wechsel|pièce d’essai avant|peça de teste antes/);
   });
 }
 

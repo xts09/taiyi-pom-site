@@ -339,7 +339,7 @@ const messages = {
       kicker: "Evidência técnica",
       title: "Valores de referência para triagem",
       body:
-        "Leia os valores junto com unidades, normas e condições de ensaio. Eles não substituem teste de moldagem nem aprovação específica do cliente.",
+        "Os valores vêm do catálogo. Confira as unidades, os métodos e as condições de ensaio ao compará-los.",
       property: "Propriedade",
       value: "Valor",
       unit: "Unidade",
@@ -521,7 +521,7 @@ const messages = {
         aria: "Resumo de propriedades do EGB25",
         title: "Perfil de seleção do EGB25",
         body:
-          "Valores de referência e métodos de ensaio publicados para a comparação inicial de grades.",
+          "Dados de fluidez, propriedades mecânicas e resistência térmica.",
         flowNote: "MFI 8,5 g/10 min a 195 °C/2,16 kg",
       },
       sectionNavAria: "Seções da página do produto EGB25",
@@ -538,14 +538,14 @@ const messages = {
         "Peças industriais moldadas por injeção",
       ],
       evaluationBody:
-        "EGB25 é oferecido como grade candidato para avaliação. A aprovação final deve seguir a verificação de contração, dimensões e desempenho no molde do cliente e nas condições reais de uso.",
+        "No teste de moldagem, meça a contração no sentido do fluxo e no sentido transversal. Em seguida, confira as dimensões da peça.",
       notesBody:
-        "Esta página apoia a triagem preliminar do EGB25. Geometria, espessura, ponto de injeção, molde, processamento e condições de ensaio podem alterar o resultado. Solicite os documentos atuais e confirme o grade por amostragem e testes de aplicação.",
+        "A espessura da parede, a posição do ponto de injeção e as condições de moldagem influenciam a contração. Registre esses parâmetros ao comparar as peças de teste.",
       inquiry: {
         eyebrow: "Avaliação de projeto EGB25",
         title: "Avaliar EGB25 para a sua peça injetada?",
         body:
-          "Envie geometria, meta de contração, condição do molde, material atual, metas de desempenho, cor, volume e documentos necessários. Prepararemos a avaliação do grade e da amostra.",
+          "Informe a função da peça e os requisitos dimensionais ou de desempenho mais importantes. Se já souber, inclua a contração desejada, o grau em uso ou os detalhes do molde.",
         action: "Solicitar avaliação do EGB25",
       },
     },

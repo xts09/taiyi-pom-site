@@ -23,12 +23,12 @@ export const frTechnicalSearch: TechnicalSearchLocale = {
     noResultsTitle: "Aucun contenu correspondant",
     noResultsBody: "Essayez un nom de grade, une propriété ou une application plus générale.",
     browseTitle: "Parcourir toutes les données de grades",
-    browseBody: (count) => `${count} pages de données publiées, classées par famille de matériaux. Le statut documentaire décrit le catalogue du site ; les documents techniques à jour sont à confirmer pour le grade et le projet concernés.`,
+    browseBody: (count) => `Consultez les données de ${count} grades classés par famille de matériaux. Vous pouvez demander la fiche technique à jour du grade choisi.`,
     browseCount: (count) => `${count} grade${count === 1 ? "" : "s"}`, viewGrade: "Consulter les données",
     resourcePage: "Ressource technique", engineeringEyebrow: "Données de plastiques techniques",
     conductiveEyebrow: "Grades conducteurs / antistatiques", suggestedEyebrow: "Présélection PLATFORM",
     productEyebrow: "Données de grade",
-    suggestedBoundary: "Pour une présélection uniquement. Ne confirme ni l'équivalence, ni le remplacement direct, ni l'aptitude finale à l'application.",
+    suggestedReview: "Comparez les fiches techniques des deux grades et validez le candidat sur une pièce d’essai avant tout changement.",
     documentStates: { registeredPdf: "TDS associée enregistrée au catalogue", dataOnly: "Données en ligne · documents à confirmer pour le projet", unknown: "Données du catalogue disponibles · statut documentaire à confirmer" },
   },
   vocabulary: [
@@ -58,7 +58,6 @@ export const frTechnicalSearch: TechnicalSearchLocale = {
   engineeringDescription: (category) => `${category} : données pour la présélection matière et la validation du projet.`,
   conductiveDescription: (series, range) => `${series}, plage cible ${range}. Confirmez la méthode d'essai, les unités et les mesures sur la pièce.`,
   series: { cnt: "Antistatique CNT", cf: "Conductivité par fibres de carbone" },
-  suggestedReview: "Comparer les données actuelles, les exigences du projet et la validation sur pièce",
   requestPrompt: "Besoin de documents à jour pour votre projet ?",
   requestAction: "Demander les documents en précisant les conditions d'application",
 };

@@ -21,30 +21,18 @@ const documentSupportLabels: Record<LocalizedUrlSegment, string> = {
   zh: "资料支持",
 };
 
-const corePropertiesCopy: Record<
+const corePropertiesMetadataDescriptions: Record<
   LocalizedUrlSegment,
-  { title: string; metadataDescription: (grade: string, family: string, direction: string) => string }
+  (grade: string, family: string, direction: string) => string
 > = {
-  de: {
-    title: "Ausgewählte Kennwerte für die Vorauswahl",
-    metadataDescription: (grade, family, direction) =>
-      `${grade} ${family} – ${direction}: ausgewählte Kennwerte für die technische Vorauswahl; Werkstoffunterlagen auf Anfrage.`,
-  },
-  fr: {
-    title: "Principales données pour la présélection",
-    metadataDescription: (grade, family, direction) =>
-      `${grade} ${family} – ${direction} : données de référence sélectionnées pour la présélection technique ; documents sur demande.`,
-  },
-  "pt-br": {
-    title: "Dados essenciais para a pré-seleção",
-    metadataDescription: (grade, family, direction) =>
-      `${grade} ${family} – ${direction}: dados de referência selecionados para a pré-seleção técnica; documentação mediante solicitação.`,
-  },
-  zh: {
-    title: "用于初筛的核心参考数据",
-    metadataDescription: (grade, family, direction) =>
-      `${grade} ${family} ${direction}牌号：核心物性参考值与资料申请入口，供材料初筛。`,
-  },
+  de: (grade, family, direction) =>
+    `${grade} ${family} – ${direction}: ausgewählte Kennwerte für die technische Vorauswahl; Werkstoffunterlagen auf Anfrage.`,
+  fr: (grade, family, direction) =>
+    `${grade} ${family} – ${direction} : données de référence sélectionnées pour la présélection technique ; documents sur demande.`,
+  "pt-br": (grade, family, direction) =>
+    `${grade} ${family} – ${direction}: dados de referência selecionados para a pré-seleção técnica; documentação mediante solicitação.`,
+  zh: (grade, family, direction) =>
+    `${grade} ${family} ${direction}牌号：核心物性参考值与资料申请入口，供材料初筛。`,
 };
 
 const isSpunGf45 = (document: EngineeringTdsDocument) =>
@@ -88,15 +76,11 @@ export const createLocalizedEngineeringGradeCopy = (
     ...copy,
     metadata: {
       ...copy.metadata,
-      description: corePropertiesCopy[localeSegment].metadataDescription(
+      description: corePropertiesMetadataDescriptions[localeSegment](
         document.grade,
         document.family,
         copy.directionLabel,
       ),
-    },
-    properties: {
-      ...copy.properties,
-      title: corePropertiesCopy[localeSegment].title,
     },
     summary: createLocalizedSummary(document, localeSegment),
     documentSupport: documentSupportLabels[localeSegment],

@@ -395,13 +395,8 @@ export function LocalizedTechnicalDataSearchPage({
                     eyebrow={copy.suggestedEyebrow}
                     title={`${product.grade} ${categoryLabel(product.category)}`}
                     href={localizedPath(`/products/${product.slug}`)}
-                    description={copy.suggestedBoundary}
-                    meta={
-                      <>
-                        <span>{documentStateLabel(documentState)}</span>
-                        <span>{language.suggestedReview}</span>
-                      </>
-                    }
+                    description={copy.suggestedReview}
+                    meta={<span>{documentStateLabel(documentState)}</span>}
                   />
                 ),
               )}

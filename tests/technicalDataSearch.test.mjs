@@ -138,10 +138,11 @@ test("serves shared localized search while retaining grade browsing and evidence
     localizedSearch,
     /\/products\/conductive-antistatic-compounds#grade-explorer/,
   );
-  assert.match(localizedSearch, /suggestedBoundary/);
+  assert.match(localizedSearch, /description=\{copy\.suggestedReview\}/);
+  assert.match(zhTechnicalDataSearchMessages.suggestedEyebrow, /候选/);
   assert.match(
-    zhTechnicalDataSearchMessages.suggestedBoundary,
-    /不代表等同、直接替代/,
+    zhTechnicalDataSearchMessages.suggestedReview,
+    /现用牌号的 TDS.*试样验证.*换料/,
   );
 });
 

@@ -158,7 +158,6 @@ export function LocalizedEngineeringGradePage({
           >
             <div className="product-detail-resource-copy stagger-list">
               <strong>{copy.snapshot.title}</strong>
-              <p>{copy.snapshot.body}</p>
             </div>
             <dl className="product-detail-snapshot-grid stagger-list">
               {copy.snapshot.items.map((item) => (
@@ -246,7 +245,6 @@ export function LocalizedEngineeringGradePage({
             <div className="product-detail-evaluation-path-intro">
               <p className="section-kicker">{copy.evaluation.kicker}</p>
               <h2 id="evaluation-path-title">{copy.evaluation.title}</h2>
-              <p>{copy.evaluation.body}</p>
             </div>
             <ol className="product-detail-evaluation-steps">
               {copy.evaluation.steps.map((step, index) => (

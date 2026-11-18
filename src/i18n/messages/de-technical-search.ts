@@ -23,12 +23,12 @@ export const deTechnicalSearch: TechnicalSearchLocale = {
     noResultsTitle: "Keine passenden Inhalte gefunden",
     noResultsBody: "Versuchen Sie einen allgemeineren Typnamen, eine Materialeigenschaft oder eine Anwendung.",
     browseTitle: "Alle Typdaten durchsuchen",
-    browseBody: (count) => `${count} veröffentlichte Typdatenseiten, geordnet nach Materialfamilie. Der Dokumentstatus beschreibt den Website-Katalog; aktuelle technische Unterlagen werden für den jeweiligen Typ und das Projekt bestätigt.`,
+    browseBody: (count) => `Daten zu ${count} veröffentlichten Werkstofftypen, nach Materialfamilie geordnet. Aktuelle Datenblätter können Sie zum jeweiligen Typ anfragen.`,
     browseCount: (count) => `${count} Typen`, viewGrade: "Typdaten ansehen",
     resourcePage: "Technische Ressource", engineeringEyebrow: "Typdaten technischer Kunststoffe",
     conductiveEyebrow: "Leitfähige / antistatische Typen", suggestedEyebrow: "PLATFORM Vorauswahl",
     productEyebrow: "Typdaten",
-    suggestedBoundary: "Nur zur Vorauswahl. Keine Bestätigung der Gleichwertigkeit, direkten Austauschbarkeit oder endgültigen Eignung.",
+    suggestedReview: "Vergleichen Sie die Datenblätter beider Werkstofftypen und prüfen Sie die Eignung am Musterteil vor einem Wechsel.",
     documentStates: { registeredPdf: "Zugeordnetes TDS im Katalog registriert", dataOnly: "Typdaten online · technische Unterlagen projektbezogen bestätigen", unknown: "Katalogdaten verfügbar · Dokumentstatus bestätigen" },
   },
   vocabulary: [
@@ -58,7 +58,6 @@ export const deTechnicalSearch: TechnicalSearchLocale = {
   engineeringDescription: (category) => `${category}: Typdaten für die Materialvorauswahl und projektbezogene Validierung.`,
   conductiveDescription: (series, range) => `${series}, Zielbereich ${range}. Prüfverfahren, Einheiten und Messwerte am Bauteil müssen bestätigt werden.`,
   series: { cnt: "CNT-Antistatik", cf: "Kohlenstofffaser-Leitfähigkeit" },
-  suggestedReview: "Aktuelle Typdaten, Projektanforderungen und Bauteilvalidierung abgleichen",
   requestPrompt: "Benötigen Sie aktuelle Unterlagen für Ihr Projekt?",
   requestAction: "Technische Unterlagen mit Anwendungsangaben anfragen",
 };

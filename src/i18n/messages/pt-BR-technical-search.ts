@@ -23,12 +23,12 @@ export const ptBRTechnicalSearch: TechnicalSearchLocale = {
     noResultsTitle: "Nenhum conteúdo correspondente",
     noResultsBody: "Tente um nome de grade, uma propriedade ou uma aplicação mais abrangente.",
     browseTitle: "Consultar todos os dados de grades",
-    browseBody: (count) => `${count} páginas de dados publicadas, organizadas por família de materiais. O status dos documentos descreve o catálogo do site; confirme os documentos técnicos atualizados para cada grade e projeto.`,
+    browseBody: (count) => `Consulte os dados de ${count} graus organizados por família de materiais. Você pode solicitar a ficha técnica atualizada do grau escolhido.`,
     browseCount: (count) => `${count} grade${count === 1 ? "" : "s"}`, viewGrade: "Consultar dados",
     resourcePage: "Recurso técnico", engineeringEyebrow: "Dados de plásticos de engenharia",
     conductiveEyebrow: "Grades condutivos / antiestáticos", suggestedEyebrow: "Pré-seleção PLATFORM",
     productEyebrow: "Dados de grade",
-    suggestedBoundary: "Somente para pré-seleção. Não confirma equivalência, substituição direta ou adequação final à aplicação.",
+    suggestedReview: "Compare as fichas técnicas dos dois graus e valide o candidato em uma peça de teste antes da troca.",
     documentStates: { registeredPdf: "TDS associada registrada no catálogo", dataOnly: "Dados on-line · confirmar documentos para o projeto", unknown: "Dados do catálogo disponíveis · confirmar status dos documentos" },
   },
   vocabulary: [
@@ -58,7 +58,6 @@ export const ptBRTechnicalSearch: TechnicalSearchLocale = {
   engineeringDescription: (category) => `${category}: dados para pré-seleção de materiais e validação do projeto.`,
   conductiveDescription: (series, range) => `${series}, faixa-alvo ${range}. Confirme o método de ensaio, as unidades e os resultados medidos na peça.`,
   series: { cnt: "Antiestático com CNT", cf: "Condutividade com fibra de carbono" },
-  suggestedReview: "Comparar dados atuais, requisitos do projeto e validação da peça",
   requestPrompt: "Precisa de documentos atualizados para seu projeto?",
   requestAction: "Solicitar documentos e informar as condições de aplicação",
 };

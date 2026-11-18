@@ -23,7 +23,6 @@ export type TechnicalSearchLocale = {
   engineeringDescription: (category: string) => string;
   conductiveDescription: (series: string, range: string) => string;
   series: { cnt: string; cf: string };
-  suggestedReview: string;
   requestPrompt: string;
   requestAction: string;
 };
@@ -38,7 +37,6 @@ const zh: TechnicalSearchLocale = {
   engineeringDescription: (category) => `${category}牌号数据，用于材料初筛与项目验证。`,
   conductiveDescription: (series, range) => `${series} 目录方向，目标区间 ${range}。选材时需确认测试方法、单位和制件实测结果。`,
   series: { cnt: "CNT Antistatic", cf: "Carbon Fiber Conductive" },
-  suggestedReview: "需对照现行牌号数据、项目要求和制件验证",
   requestPrompt: "需要当前项目对应的技术资料？",
   requestAction: "申请技术资料并说明应用条件",
 };

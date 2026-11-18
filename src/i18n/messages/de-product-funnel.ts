@@ -339,7 +339,7 @@ const messages = {
       kicker: "Technische Nachweise",
       title: "Referenzwerte für die Vorauswahl",
       body:
-        "Werte, Einheiten, Normen und Prüfbedingungen müssen gemeinsam gelesen werden. Sie ersetzen keine Musterung und keine kundenspezifische Freigabe.",
+        "Die Werte stammen aus dem Werkstoffkatalog. Achten Sie beim Vergleich auf Einheiten, Prüfverfahren und Prüfbedingungen.",
       property: "Eigenschaft",
       value: "Wert",
       unit: "Einheit",
@@ -521,7 +521,7 @@ const messages = {
         aria: "EGB25 Kennwertübersicht",
         title: "EGB25 Auswahlprofil",
         body:
-          "Veröffentlichte Referenzwerte und Prüfverfahren für den ersten Typenvergleich.",
+          "Kennwerte zu Fließverhalten, Mechanik und Wärmebeständigkeit.",
         flowNote: "MFI 8,5 g/10 min bei 195 °C/2,16 kg",
       },
       sectionNavAria: "Abschnitte der EGB25 Produktseite",
@@ -538,14 +538,14 @@ const messages = {
         "Industrielle Spritzgussteile",
       ],
       evaluationBody:
-        "EGB25 wird als Kandidat zur technischen Bewertung angeboten. Die endgültige Freigabe erfolgt nach Prüfung von Schwindung, Abmessungen und Leistung im Kundenwerkzeug und in der realen Anwendung.",
+        "Messen Sie beim Spritzgießversuch die Schwindung längs und quer zur Fließrichtung. Prüfen Sie anschließend die Bauteilmaße.",
       notesBody:
-        "Diese Seite unterstützt die vorläufige Auswahl von EGB25. Bauteilgeometrie, Wanddicke, Anschnitt, Werkzeug, Verarbeitung und Prüfbedingungen können das Ergebnis verändern. Fordern Sie die aktuellen Unterlagen an und bestätigen Sie den Typ durch Musterung und Anwendungstests.",
+        "Wanddicke, Anschnittposition und Verarbeitungsbedingungen beeinflussen die Schwindung. Halten Sie diese Bedingungen beim Vergleich der Musterteile fest.",
       inquiry: {
         eyebrow: "EGB25 Projektprüfung",
         title: "EGB25 für Ihr Spritzgussteil prüfen?",
         body:
-          "Senden Sie Bauteilgeometrie, Schwindungsziel, Werkzeugstand, aktuellen Werkstoff, Leistungsziele, Farbe, Volumen und benötigte Unterlagen. Wir bereiten die Typ- und Musterprüfung vor.",
+          "Nennen Sie uns die Funktion des Bauteils sowie die wichtigsten Maß- oder Leistungsanforderungen. Angaben zu Sollschwindung, aktuellem Werkstofftyp oder Werkzeug können Sie ergänzen.",
         action: "EGB25 Prüfung anfragen",
       },
     },

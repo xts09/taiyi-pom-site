@@ -83,15 +83,15 @@ export const zhTechnicalDataSearchMessages = {
   noResultsBody: "请尝试更宽泛的牌号、材料方向或应用关键词。",
   browseTitle: "浏览全部牌号数据",
   browseBody: (count: number) =>
-    `按材料系列逐步展开 ${count} 个已发布牌号数据页面。目录状态仅表示网站当前登记情况，不表示现实中不存在正式技术资料。`,
+    `按材料系列浏览 ${count} 个已发布牌号的数据。需要最新 TDS，可按牌号申请。`,
   browseCount: (count: number) => `${count} 个牌号`,
   viewGrade: "查看牌号数据",
   resourcePage: "技术资源页面",
   engineeringEyebrow: "工程塑料牌号数据",
   conductiveEyebrow: "导电 / 抗静电牌号目录",
-  suggestedEyebrow: "PLATFORM 初步筛选候选",
+  suggestedEyebrow: "PLATFORM 初筛候选",
   productEyebrow: "牌号数据",
-  suggestedBoundary: "仅供初步筛选，不代表等同、直接替代或最终适用性结论。",
+  suggestedReview: "请对照候选牌号和现用牌号的 TDS，再用试样验证是否适合换料。",
   documentStates: {
     registeredPdf: "已登记可关联的 TDS 文件",
     dataOnly: "网页牌号数据可用 · 技术资料请按项目确认",

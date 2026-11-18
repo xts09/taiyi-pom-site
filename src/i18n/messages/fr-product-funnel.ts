@@ -339,7 +339,7 @@ const messages = {
       kicker: "Données techniques",
       title: "Valeurs de référence pour la présélection",
       body:
-        "Les valeurs doivent être lues avec leurs unités, normes et conditions d'essai. Elles ne remplacent ni un essai de moulage ni une validation client.",
+        "Les valeurs proviennent du catalogue. Vérifiez les unités, les méthodes et les conditions d’essai avant de les comparer.",
       property: "Propriété",
       value: "Valeur",
       unit: "Unité",
@@ -521,7 +521,7 @@ const messages = {
         aria: "Synthèse des propriétés EGB25",
         title: "Profil de sélection EGB25",
         body:
-          "Valeurs de référence et méthodes d'essai publiées pour la comparaison initiale des grades.",
+          "Données de fluidité, de propriétés mécaniques et de tenue thermique.",
         flowNote: "MFI 8,5 g/10 min à 195 °C/2,16 kg",
       },
       sectionNavAria: "Sections de la page produit EGB25",
@@ -538,14 +538,14 @@ const messages = {
         "Pièces injectées industrielles",
       ],
       evaluationBody:
-        "EGB25 est proposé comme grade candidat à évaluer. La validation finale doit suivre l'étude du retrait, des dimensions et des performances dans le moule du client et dans les conditions réelles d'utilisation.",
+        "Pendant l’essai de moulage, mesurez le retrait dans le sens de l’écoulement et dans le sens transversal, puis contrôlez les dimensions de la pièce.",
       notesBody:
-        "Cette page facilite la présélection d'EGB25. La géométrie, l'épaisseur, le point d'injection, le moule, le procédé et les conditions d'essai peuvent modifier le résultat. Demandez les documents à jour et confirmez le grade par échantillonnage et essais d'application.",
+        "L’épaisseur des parois, l’emplacement du point d’injection et les conditions de moulage influent sur le retrait. Relevez ces paramètres pour comparer les pièces d’essai.",
       inquiry: {
         eyebrow: "Étude projet EGB25",
         title: "Évaluer EGB25 pour votre pièce injectée ?",
         body:
-          "Envoyez la géométrie, l'objectif de retrait, l'état du moule, la matière actuelle, les performances visées, la couleur, le volume et les documents requis. Nous préparerons l'étude du grade et de l'échantillon.",
+          "Indiquez l’usage de la pièce et vos principales exigences de dimensions ou de performances. Si vous les connaissez, précisez le retrait visé, le grade utilisé ou les caractéristiques du moule.",
         action: "Demander l'évaluation EGB25",
       },
     },

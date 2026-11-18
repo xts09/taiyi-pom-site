@@ -95,7 +95,11 @@ const formatReferenceFacts = (facts: string[]) => {
 type GradeCampaignProfile = {
   eyebrow: string;
   mfiNote: string;
+  trialCheck?: string;
 };
+
+const gradeEvaluationPrompt =
+  "Tell us what the part does and which properties matter most. If available, include the current grade or mold details.";
 
 type GradeDecisionLink = {
   href: string;
@@ -181,6 +185,8 @@ const gradeCampaignProfiles: Record<string, GradeCampaignProfile> = {
   "egb25-glass-bead-pom": {
     eyebrow: "25% Glass Bead Filled POM · Injection Molding",
     mfiNote: "Glass-bead-filled profile",
+    trialCheck:
+      "Measure shrinkage along and across the flow direction, then check part dimensions in your mold.",
   },
   "egh502h-glass-fiber-pom": {
     eyebrow: "25% Glass Fiber Reinforced POM · Injection Molding",
@@ -545,7 +551,7 @@ function EngineeringProductDetailPage({
 
             <p className="text-sm leading-6 text-slate-700">
               {document.screening?.validation ??
-                "Use these reference values for preliminary screening only. Confirm final suitability with current technical documents, molded-part trials, processing conditions, and project-specific requirements."}
+                "Use the latest TDS to plan a molding trial. Check dimensions, appearance and performance under the intended processing and service conditions."}
             </p>
           </section>
 
@@ -567,12 +573,7 @@ function EngineeringProductDetailPage({
               </Button>
             }
           >
-            <p>
-              Send the application, key performance requirements, mold stage,
-              cavity count, dimensional concern, current material or reference
-              grade, document needs, and estimated volume. These inputs identify
-              the next grade, document, and sample steps for the project.
-            </p>
+            <p>{gradeEvaluationPrompt}</p>
           </ActionPanel>
         </article>
 
@@ -1023,13 +1024,8 @@ export default async function ProductDetailPage({
               <div className="product-detail-evaluation-path-intro">
                 <p className="section-kicker">Grade Evaluation Path</p>
                 <h2 id="evaluation-path-title">
-                  Move from data screening to a molding decision
+                  Grade Comparison and Molding Trials
                 </h2>
-                <p>
-                  {product.grade}{" "}is offered as a candidate grade for
-                  evaluation. Final approval should follow the customer&apos;s own
-                  molding trial and part requirements.
-                </p>
               </div>
 
               <ol className="product-detail-evaluation-steps">
@@ -1046,7 +1042,7 @@ export default async function ProductDetailPage({
                 <li>
                   <span>03</span>
                   <strong>Validate in your process</strong>
-                  <p>Check filling, dimensions, appearance, and end-use performance.</p>
+                  <p>{campaignProfile.trialCheck ?? "Check filling, dimensions, appearance and end-use performance in your mold."}</p>
                 </li>
               </ol>
             </section>
@@ -1062,8 +1058,8 @@ export default async function ProductDetailPage({
 
             <p className="text-sm leading-6 text-slate-700">
               {campaignProfile
-                ? `This page supports preliminary ${product.grade} screening. Confirm suitability against part design, mold construction, processing conditions, performance targets, customer requirements, current technical documents, sampling, and application testing.`
-                : "Use these reference values for preliminary screening only. Confirm final suitability with current technical documents, molded-part trials, processing conditions, and project-specific requirements."}
+                ? "Record wall thickness, gate location and molding conditions when comparing samples. Check the latest TDS for the grade you plan to trial."
+                : "Use the latest TDS to plan a molding trial. Check dimensions, appearance and performance under the intended processing and service conditions."}
             </p>
 
             {decisionLinks.length > 0 ? (
@@ -1117,11 +1113,7 @@ export default async function ProductDetailPage({
               </Button>
             }
           >
-            <p>
-              {campaignProfile
-                ? "Send the application, processing method, current material, target properties, color, estimated volume, and required documents. We can prepare the grade review and sample discussion."
-                : "Send the application, key performance requirements, mold stage, cavity count, shrinkage or warpage concern, current material or reference grade, document needs, and estimated volume. These inputs identify the next grade, document, and sample steps for the project."}
-            </p>
+            <p>{gradeEvaluationPrompt}</p>
           </ActionPanel>
         </article>
 
