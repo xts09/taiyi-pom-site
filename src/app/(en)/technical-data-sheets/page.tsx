@@ -211,6 +211,7 @@ export default async function TechnicalDataSheetsPage({
     activeDirection,
     hasSearchIntent,
     totalResults,
+    crossReferenceMatch,
   } = selection;
   const {
     resourceResults: searchableResources,
@@ -222,6 +223,11 @@ export default async function TechnicalDataSheetsPage({
   const activeDirectionFilter = materialDirectionFilter.options.find(
     (option) => option.value === activeDirection,
   );
+  const featuredReference =
+    crossReferenceMatch && totalResults === 1 && suggestedProducts.length === 1 &&
+    !activeResource && !activeFamily && !activeDirection
+      ? { reference: crossReferenceMatch.record.reference, result: suggestedProducts[0] }
+      : null;
 
   const filterSummary = [
     activeResource &&
@@ -316,12 +322,29 @@ export default async function TechnicalDataSheetsPage({
           />
 
           <h1 className="resource-site-title">
-            Technical Data Sheets &amp; Grade Data
+            {featuredReference
+              ? featuredReference.reference.displayName
+              : "Technical Data Sheets & Grade Data"}
           </h1>
-          <p className="resource-site-intro">
-            Search by grade, material family, product direction, document path,
-            or technical topic.
-          </p>
+          {featuredReference ? (
+            <DocumentCard
+              id="resource-results"
+              className="resource-site-results resource-site-featured-candidate"
+              variant="compact-link"
+              titleLevel={2}
+              linkTitle
+              eyebrow="PLATFORM candidate for evaluation"
+              title={`${featuredReference.result.product.grade} ${featuredReference.result.product.category}`}
+              href={`/products/${featuredReference.result.product.slug}`}
+              description="Compare current TDS values and validate molded samples before switching."
+              meta={technicalDocumentStateLabel(featuredReference.result.documentState)}
+            />
+          ) : (
+            <p className="resource-site-intro">
+              Search by grade, material family, product direction, document path,
+              or technical topic.
+            </p>
+          )}
 
           <form
             className="resource-site-searchbox"
@@ -374,7 +397,7 @@ export default async function TechnicalDataSheetsPage({
         </div>
       </section>
 
-      <section className="resource-site-body" aria-label="Technical resources">
+      <section className={`resource-site-body${featuredReference ? " resource-site-body--featured-result" : ""}`} aria-label="Technical resources">
         <aside className="resource-site-filter-panel" aria-label="Filters">
           <details
             className="resource-site-filter-shell"
@@ -464,7 +487,7 @@ export default async function TechnicalDataSheetsPage({
           </details>
         </aside>
 
-        <section id="resource-results" className="resource-site-results">
+        {!featuredReference && <section id="resource-results" className="resource-site-results">
           <div className="resource-site-results-head">
             <div>
               <h2
@@ -645,7 +668,7 @@ export default async function TechnicalDataSheetsPage({
               </Link>
             </div>
           )}
-        </section>
+        </section>}
       </section>
     </main>
   );

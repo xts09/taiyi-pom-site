@@ -5,7 +5,14 @@ import { getLanguageAlternates } from "@/i18n/releaseManifest";
 import { createPageMetadata } from "@/lib/seo";
 import "../styles/products.css";
 
-const page = pomLandingPages.wearLowFrictionPom;
+const page = {
+  ...pomLandingPages.wearLowFrictionPom,
+  intro:
+    "Explore EPTL402, a PTFE-filled POM grade for gears, bushings and sliding parts.",
+  primaryActionLabel: "Discuss Your Part",
+  secondaryActionLabel: "View EPTL402 Data",
+  secondaryActionHref: "/products/eptl402-high-wear-resistant-pom",
+};
 
 export const metadata: Metadata = createPageMetadata({
   title: page.metaTitle,

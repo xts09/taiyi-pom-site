@@ -11,6 +11,7 @@ import { EngineeringPropertyTable } from "@/components/EngineeringPropertyTable"
 import { UnitText, ValueText } from "@/components/UnitText";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import type { CatalogSeo } from "@/data/catalog";
 import {
   createEngineeringTdsSlug,
   engineeringTdsDocuments,
@@ -35,6 +36,7 @@ import {
   createBreadcrumbJsonLd,
   createEngineeringTdsPageMetadata,
   createProductPageMetadata,
+  siteName,
 } from "@/lib/seo";
 
 type ProductDetailPageProps = {
@@ -90,6 +92,33 @@ const hasReferenceValue = (value?: string) =>
 const formatReferenceFacts = (facts: string[]) => {
   if (facts.length <= 1) return facts[0] ?? "grade-specific property data";
   return `${facts.slice(0, -1).join(", ")}, and ${facts.at(-1)}`;
+};
+
+const gradeLandingMaterials: Partial<Record<string, string>> = {
+  EAG250: "PA66 GF50",
+  EAG150U: "PA6 GF50",
+  EAG650H: "PPA GF50",
+  "SPUN-4500": "PPA GF45",
+  EGH502H: "POM GF25",
+  EGH602H: "POM GF30",
+  ECF300: "30% Carbon Fiber POM",
+  EPTL402: "PTFE-Filled POM",
+  EGH25CN: "Conductive and Antistatic POM",
+};
+
+const getGradeLandingSeo = (
+  grade: string,
+  description: string,
+  seo?: CatalogSeo,
+): CatalogSeo | undefined => {
+  const material = gradeLandingMaterials[grade];
+  return material
+    ? {
+        ...seo,
+        title: `${grade} ${material} | ${siteName}`,
+        description: `${description} Request the full TDS or a sample.`,
+      }
+    : seo;
 };
 
 type GradeCampaignProfile = {
@@ -252,7 +281,14 @@ export async function generateMetadata({
     const languageAlternates = getLanguageAlternatesForPath(sourcePath);
 
     return createEngineeringTdsPageMetadata(
-      engineeringDocument,
+      {
+        ...engineeringDocument,
+        seo: getGradeLandingSeo(
+          engineeringDocument.grade,
+          engineeringDocument.description,
+          engineeringDocument.seo,
+        ),
+      },
       Object.keys(languageAlternates).length > 0
         ? languageAlternates
         : undefined,
@@ -270,7 +306,10 @@ export async function generateMetadata({
   }
 
   return createProductPageMetadata(
-    product,
+    {
+      ...product,
+      seo: getGradeLandingSeo(product.grade, product.description, product.seo),
+    },
     getLanguageAlternatesForPath(`/products/${product.slug}`),
   );
 }
@@ -283,6 +322,7 @@ function EngineeringProductDetailPage({
   const category = getEngineeringCategory(document);
   const categoryUrl = getCategoryPath(category);
   const slug = createEngineeringTdsSlug(document);
+  const landingMaterial = gradeLandingMaterials[document.grade];
   const tdsRequestHref = createContactHref({
     grade: document.grade,
     intent: "tds",
@@ -370,9 +410,23 @@ function EngineeringProductDetailPage({
         : "",
     ].filter(Boolean),
   );
+  const inquiryActions = (
+    <div className="product-detail-hero-side stagger-list">
+      <div className="product-detail-hero-actions stagger-list">
+        <Button asChild size="productDetailHero" variant="productDetailPrimary">
+          <Link href={tdsRequestHref}>Request Full TDS</Link>
+        </Button>
+        <Button asChild size="productDetailHero" variant="productDetailSecondary">
+          <Link href={sampleRequestHref}>Request Sample</Link>
+        </Button>
+      </div>
+    </div>
+  );
 
   return (
-    <main className="product-detail-page min-h-screen text-slate-900">
+    <main
+      className={`product-detail-page min-h-screen text-slate-900${landingMaterial ? " product-detail-page--inquiry-first" : ""}`}
+    >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -393,25 +447,20 @@ function EngineeringProductDetailPage({
             <div className="product-detail-heading-row">
               <div className="product-detail-main-copy stagger-list">
                 <p className="product-detail-eyebrow">
-                  {document.family} {document.category}
+                  {landingMaterial ?? `${document.family} ${document.category}`}
                 </p>
 
                 <h1>{document.grade}</h1>
 
                 <p className="product-detail-summary">
-                  {document.screening ? (
-                    <>
-                      {document.screening.positioning}
-                    </>
-                  ) : (
-                    <>
-                      {document.description} The recorded profile for this grade
-                      lists {gradeProfile}.
-                    </>
-                  )}
+                  {document.screening?.positioning ??
+                    (landingMaterial
+                      ? document.description
+                      : `${document.description} The recorded profile for this grade lists ${gradeProfile}.`)}
                 </p>
 
                 <div className="product-detail-hero-bottom-row stagger-list">
+                  {landingMaterial ? inquiryActions : null}
                   <div
                     className="product-detail-document-strip stagger-list"
                     aria-label="Material document support"
@@ -429,24 +478,7 @@ function EngineeringProductDetailPage({
                     </p>
                   </div>
 
-                  <div className="product-detail-hero-side stagger-list">
-                    <div className="product-detail-hero-actions stagger-list">
-                      <Button
-                        asChild
-                        size="productDetailHero"
-                        variant="productDetailPrimary"
-                      >
-                        <Link href={tdsRequestHref}>Request Full TDS</Link>
-                      </Button>
-                      <Button
-                        asChild
-                        size="productDetailHero"
-                        variant="productDetailSecondary"
-                      >
-                        <Link href={sampleRequestHref}>Request Sample</Link>
-                      </Button>
-                    </div>
-                  </div>
+                  {landingMaterial ? null : inquiryActions}
                 </div>
               </div>
             </div>
@@ -659,6 +691,8 @@ export default async function ProductDetailPage({
   }
 
   const campaignProfile = gradeCampaignProfiles[product.slug];
+  const landingMaterial = gradeLandingMaterials[product.grade];
+  const sampleFirst = campaignProfile && !landingMaterial;
   const decisionLinks = gradeDecisionLinks[product.slug] ?? [];
   const categoryUrl = getCategoryPath(product.category);
   const contactMaterial =
@@ -699,6 +733,12 @@ export default async function ProductDetailPage({
   ]);
   const getProperty = (label: string) =>
     product.properties.find((property) => property.label === label);
+  const electricalProperties =
+    product.grade === "EGH25CN"
+      ? product.properties.filter((property) =>
+          ["Surface Resistivity", "Volume Resistivity"].includes(property.label),
+        )
+      : [];
   const coreProperties = getPublicCoreProperties(product.properties);
   const moistureProperty = getProperty("Suggested Max Moisture");
   const tensileProperty = getProperty("Tensile Strength");
@@ -736,12 +776,33 @@ export default async function ProductDetailPage({
         : "",
     ].filter(Boolean),
   );
+  const inquiryActions = (
+    <div className="product-detail-hero-side stagger-list">
+      {sampleFirst ? (
+        <p className="product-detail-hero-action-note">
+          Independent Taiyi grade · Sample testing recommended
+        </p>
+      ) : null}
+      <div className="product-detail-hero-actions stagger-list">
+        <Button asChild size="productDetailHero" variant="productDetailPrimary">
+          <Link href={sampleFirst ? sampleRequestHref : tdsRequestHref}>
+            {sampleFirst ? `Request an ${product.grade} Sample` : "Request Full TDS"}
+          </Link>
+        </Button>
+        <Button asChild size="productDetailHero" variant="productDetailSecondary">
+          <Link href={sampleFirst ? gradeEvaluationHref : sampleRequestHref}>
+            {sampleFirst ? "Ask for Grade Evaluation" : "Request Sample"}
+          </Link>
+        </Button>
+      </div>
+    </div>
+  );
 
   return (
     <main
       className={`product-detail-page min-h-screen text-slate-900${
         campaignProfile ? " product-detail-page--campaign-grade" : ""
-      }`}
+      }${landingMaterial ? " product-detail-page--inquiry-first" : ""}`}
     >
       <script
         type="application/ld+json"
@@ -763,26 +824,47 @@ export default async function ProductDetailPage({
             <div className="product-detail-heading-row">
               <div className="product-detail-main-copy stagger-list">
                 <p className="product-detail-eyebrow">
-                  {campaignProfile?.eyebrow ?? product.category}
+                  {landingMaterial ?? campaignProfile?.eyebrow ?? product.category}
                 </p>
 
                 <h1>{product.grade}</h1>
 
-                <p className="product-detail-summary">
-                  {campaignProfile ? (
-                    <>
-                      {product.description} Published screening values include{" "}
-                      {gradeProfile}.
-                    </>
-                  ) : (
-                    <>
-                      {product.description} The recorded profile for this grade
-                      lists {gradeProfile}.
-                    </>
-                  )}
-                </p>
+                {electricalProperties.length > 0 ? (
+                  <dl
+                    className="product-detail-hero-resistivity"
+                    aria-label="Published resistivity"
+                  >
+                    {electricalProperties.map((property) => (
+                      <div key={property.label}>
+                        <dt>{property.label}</dt>
+                        <dd>
+                          <strong>
+                            <ValueText value={property.value} />{" "}
+                            <UnitText unit={property.unit} />
+                          </strong>
+                          {property.method}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                ) : (
+                  <p className="product-detail-summary">
+                    {product.description}
+                    {landingMaterial
+                      ? null
+                      : campaignProfile
+                        ? ` Published screening values include ${gradeProfile}.`
+                        : ` The recorded profile for this grade lists ${gradeProfile}.`}
+                  </p>
+                )}
 
                 <div className="product-detail-hero-bottom-row stagger-list">
+                  {landingMaterial ? inquiryActions : null}
+                  {landingMaterial && campaignProfile ? (
+                    <p className="product-detail-hero-action-note">
+                      Independent Taiyi grade · Sample testing recommended
+                    </p>
+                  ) : null}
                   <div
                     className="product-detail-document-strip stagger-list"
                     aria-label="Material document support"
@@ -799,41 +881,7 @@ export default async function ProductDetailPage({
                     </p>
                   </div>
 
-                  <div className="product-detail-hero-side stagger-list">
-                    {campaignProfile ? (
-                      <p className="product-detail-hero-action-note">
-                        Independent Taiyi grade · Sample testing recommended
-                      </p>
-                    ) : null}
-                    <div className="product-detail-hero-actions stagger-list">
-                      <Button
-                        asChild
-                        size="productDetailHero"
-                        variant="productDetailPrimary"
-                      >
-                        <Link
-                          href={campaignProfile ? sampleRequestHref : tdsRequestHref}
-                        >
-                          {campaignProfile
-                            ? `Request an ${product.grade} Sample`
-                            : "Request Full TDS"}
-                        </Link>
-                      </Button>
-                      <Button
-                        asChild
-                        size="productDetailHero"
-                        variant="productDetailSecondary"
-                      >
-                        <Link
-                          href={campaignProfile ? gradeEvaluationHref : sampleRequestHref}
-                        >
-                          {campaignProfile
-                            ? "Ask for Grade Evaluation"
-                            : "Request Sample"}
-                        </Link>
-                      </Button>
-                    </div>
-                  </div>
+                  {landingMaterial ? null : inquiryActions}
                 </div>
               </div>
             </div>

@@ -5,7 +5,14 @@ import { getLanguageAlternates } from "@/i18n/releaseManifest";
 import { createPageMetadata } from "@/lib/seo";
 import "../styles/products.css";
 
-const page = pomLandingPages.conductiveAntistaticPom;
+const page = {
+  ...pomLandingPages.conductiveAntistaticPom,
+  intro:
+    "Compare POM grades by surface or volume resistivity, with published values and test methods.",
+  primaryActionLabel: "Discuss ESD Needs",
+  secondaryActionLabel: "Compare ESD Grades",
+  secondaryActionHref: "/products/categories/conductive-antistatic-pom-compound",
+};
 
 export const metadata: Metadata = createPageMetadata({
   title: page.metaTitle,
