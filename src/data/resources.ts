@@ -1,3 +1,5 @@
+import { applicationNotes } from "./applicationNotes.ts";
+
 export type ResourceFaqItem = {
   question: string;
   answer: string;
@@ -16,6 +18,7 @@ export type ResourceArticleSection = {
   navLabel?: string;
   paragraphs: string[];
   points?: string[];
+  subsections?: Array<{ title: string; paragraphs: string[] }>;
 };
 
 type ResourceArticleFeaturePlacement =
@@ -76,6 +79,7 @@ export type ResourcePage = {
   navLabel: string;
   description: string;
   intro: string;
+  cover?: { src: string; alt: string; caption: string };
   articleSections?: ResourceArticleSection[];
   articleFeatures?: ResourceArticleFeature[];
   modules: ResourceModule[];
@@ -86,6 +90,7 @@ export type ResourcePage = {
 };
 
 export const resourcePages: ResourcePage[] = [
+  ...applicationNotes,
   {
     slug: "material-selection-guide",
     title: "POM Material Selection for Molded Parts",

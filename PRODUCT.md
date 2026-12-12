@@ -1254,6 +1254,7 @@ evidence and technical boundaries remain valid.
 ### Resources
 
 - Organize technical guides around buyer and engineer questions: selection, processing, application notes, FAQ, and TDS support.
+- Standalone English Application Notes use the Resources article template and appear in a dedicated entry section on `/resources`. Link them to the relevant material families, application pages and existing guides. Only add localized routes after the corresponding article copy is ready.
 - Make technical-data-sheet access easy to find from navigation, resources, products, and contact.
 - Accordions, filters, and guide explorers are acceptable when they reduce scanning effort.
 

@@ -7,6 +7,7 @@ import { ResourceFaqExplorer } from "@/components/ResourceFaqExplorer";
 import { ResourceGuideExplorer } from "@/components/ResourceGuideExplorer";
 import { ResourcePageActions } from "@/components/ResourcePageActions";
 import { ResourceHero } from "@/components/ResourceHero";
+import { getApplicationNoteLinks } from "@/data/applicationNotes";
 import {
   getResourceNavigationGroup,
   getResourceNavigationGroupForHref,
@@ -83,14 +84,17 @@ export async function generateMetadata({
   const primaryMedia = getPrimaryArticleMedia(page);
   const sourcePath = `/resources/${page.slug}` as ReleasedSourcePath;
 
-  return createPageMetadata({
+  const metadata = createPageMetadata({
     title: `${page.metadataTitle ?? page.title} | Taiyi Polymer`,
     description: page.description,
     path: sourcePath,
-    image: primaryMedia?.src,
-    imageAlt: primaryMedia?.alt,
+    image: page.cover?.src ?? primaryMedia?.src,
+    imageAlt: page.cover?.alt ?? primaryMedia?.alt,
     languageAlternates: getLanguageAlternates(sourcePath),
   });
+  return page.cover
+    ? { ...metadata, openGraph: { ...metadata.openGraph, type: "article" } }
+    : metadata;
 }
 
 export default async function ResourceDetailPage({
@@ -121,7 +125,9 @@ export default async function ResourceDetailPage({
             path: getResourceNavigationGroupPath(pageGroup),
           },
         ]
-      : []),
+      : page.cover
+        ? [{ name: "Application Notes", path: "/resources#application-notes" }]
+        : []),
     { name: page.title, path: pagePath },
   ]);
   const faqItems = page.modules.flatMap((module) => module.faqItems ?? []);
@@ -139,7 +145,8 @@ export default async function ResourceDetailPage({
     title: page.title,
     description: page.description,
     path: `/resources/${page.slug}`,
-    image: primaryMedia?.src,
+    image: page.cover?.src ?? primaryMedia?.src,
+    type: page.cover ? "Article" : undefined,
   });
   const jsonLd = [
     breadcrumbJsonLd,
@@ -194,7 +201,10 @@ export default async function ResourceDetailPage({
         ) : null}
 
         {usesArticleLayout ? (
-          <ResourceArticleLayout page={page} />
+          <ResourceArticleLayout page={{
+            ...page,
+            relatedLinks: [...page.relatedLinks, ...getApplicationNoteLinks(pagePath)],
+          }} />
         ) : hasFaqItems ? (
           <ResourceFaqExplorer modules={page.modules} />
         ) : usesGuideExplorer ? (

@@ -3,6 +3,27 @@
   margin: 0;
 }
 
+.cover {
+  margin: clamp(1.75rem, 3.5vw, 2.5rem) 0 0;
+  overflow: hidden;
+  border: 1px solid var(--ds-panel-border);
+  border-radius: var(--ds-panel-radius);
+  background: var(--ds-panel-bg);
+}
+
+.cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cover figcaption {
+  padding: var(--ds-space-3) var(--ds-space-4);
+  color: var(--ds-foreground-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
 .section {
   scroll-margin-top: 7rem;
   padding-top: clamp(3.75rem, 6vw, 5.25rem);
@@ -38,6 +59,19 @@
   color: #1f2937;
   font-size: 1.075rem;
   line-height: 1.78;
+}
+
+.subsection {
+  max-width: var(--ds-resource-article-prose-measure);
+  margin-top: var(--ds-space-6);
+}
+
+.subsection h3 {
+  margin: 0;
+  color: var(--ds-foreground-primary);
+  font-size: 1.15rem;
+  line-height: 1.4;
+  font-weight: var(--ds-font-weight-semibold);
 }
 
 .section ul {

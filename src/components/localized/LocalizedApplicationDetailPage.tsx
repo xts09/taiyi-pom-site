@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ActionPanel } from "@/components/ActionPanel";
+import { DirectoryRow } from "@/components/DirectoryRow";
 import { RelatedCaseStudies } from "@/components/RelatedCaseStudies";
 import { ApplicationAnimeMotion } from "@/components/ApplicationAnimeMotion";
 import { ApplicationExpandableGrid } from "@/components/ApplicationExpandableGrid";
@@ -97,6 +98,7 @@ type ApplicationRelatedSolutionItem = {
 
 type LocalizedApplicationDetailPageProps = {
   application: ApplicationItem;
+  applicationNotes?: { href: string; label: string }[];
   componentMessages: ApplicationIndexMessages["componentSolutions"];
   inLanguage: MessageLocale;
   localeSegment?: LocalizedUrlSegment;
@@ -454,6 +456,7 @@ function ApplicationRelatedSolutions({
 
 export function LocalizedApplicationDetailPage({
   application,
+  applicationNotes = [],
   componentMessages,
   inLanguage,
   localeSegment,
@@ -1011,6 +1014,21 @@ export function LocalizedApplicationDetailPage({
           localeSegment={localeSegment}
           className={automotiveStyles.relatedCases}
         /> : null}
+
+        {applicationNotes.length ? (
+          <section aria-labelledby="application-reading-title" className="application-notes">
+            <div className="application-notes-head">
+              <h2 id="application-reading-title">Application Notes</h2>
+            </div>
+            <ul>
+              {applicationNotes.map((note) => (
+                <li key={note.href}>
+                  <DirectoryRow href={note.href} label={note.label} variant="related" />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
 
         {automotiveUi ? <AutomotiveNextSteps inLanguage={inLanguage} localeSegment={localeSegment} contactHref={contactHref} technicalLabel={messages.hero.secondaryAction} evaluation={messages.evaluation} qualityEvidence={qualityEvidence} /> : <ActionPanel
           id="material-evaluation"

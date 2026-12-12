@@ -493,6 +493,21 @@ export const localizedReleaseManifest = {
     sourcePath: "/resources/material-selection",
     ...allLocalizedPublicRelease,
   },
+  pomAutomotiveSeatAdjustmentGearsResource: {
+    sourcePath: "/resources/pom-automotive-seat-adjustment-gears",
+    ...publicRelease,
+    localizedSegments: [],
+  },
+  pa66Gf30AutomotiveElectricalConnectorsResource: {
+    sourcePath: "/resources/pa66-gf30-automotive-electrical-connectors",
+    ...publicRelease,
+    localizedSegments: [],
+  },
+  pomPtfeMiningWearApplicationsResource: {
+    sourcePath: "/resources/pom-ptfe-mining-wear-applications",
+    ...publicRelease,
+    localizedSegments: [],
+  },
   processingTroubleshootingResources: {
     sourcePath: "/resources/processing-troubleshooting",
     ...allLocalizedPublicRelease,

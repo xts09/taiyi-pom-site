@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { LocalizedApplicationDetailPage } from "@/components/localized/LocalizedApplicationDetailPage";
 import { getApplicationBySlug } from "@/data/applications";
+import { getApplicationNoteLinks } from "@/data/applicationNotes";
 import {
   loadEnglishApplicationProfiles,
   localizeApplication,
@@ -93,6 +94,7 @@ export default async function ApplicationDetailPage({
   return (
     <LocalizedApplicationDetailPage
       application={application}
+      applicationNotes={getApplicationNoteLinks(sourcePath)}
       componentMessages={englishApplicationComponentMessages}
       inLanguage="en"
       messages={detailMessages}

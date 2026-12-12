@@ -255,15 +255,17 @@ export const createTechArticleJsonLd = ({
   path,
   image,
   inLanguage = "en",
+  type = "TechArticle",
 }: {
   title: string;
   description: string;
   path: string;
   image?: string;
   inLanguage?: string;
+  type?: "TechArticle" | "Article";
 }) => ({
   "@context": "https://schema.org",
-  "@type": "TechArticle",
+  "@type": type,
   headline: title,
   description: formatMetadataDescription(description),
   url: absoluteUrl(path),

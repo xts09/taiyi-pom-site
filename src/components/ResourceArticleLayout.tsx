@@ -1,4 +1,5 @@
 import { ResourceArticleContent } from "@/components/ResourceArticleContent";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ResourceArticleSidebar } from "@/components/ResourceArticleSidebar";
 import { ResourceDocumentFrame } from "@/components/ResourceDocumentFrame";
 import { ResourcePageActions } from "@/components/ResourcePageActions";
@@ -71,9 +72,21 @@ export function ResourceArticleLayout({
       <ResourceArticleContent
         title={page.title}
         intro={page.intro}
+        cover={page.cover}
+        breadcrumbs={page.cover ? (
+          <Breadcrumbs
+            className="mb-5"
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Resources", href: "/resources" },
+              { label: "Application Notes", href: "/resources#application-notes" },
+              { label: page.navLabel },
+            ]}
+          />
+        ) : undefined}
         sections={articleSections}
         features={page.articleFeatures}
-        articleKicker={messages?.articleKicker}
+        articleKicker={page.cover ? "Application note" : messages?.articleKicker}
         mobileNavigation={
           <ResourceArticleSidebar
             sections={sidebarSections}

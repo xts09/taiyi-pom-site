@@ -9,6 +9,7 @@ import { Card } from "@/components/ui/card";
 import { DirectoryRow } from "@/components/DirectoryRow";
 import { CustomerCaseStudies, CustomerCaseStudiesAction } from "@/components/CustomerCaseStudies";
 import { SectionIntro } from "@/components/SectionIntro";
+import { applicationNotes } from "@/data/applicationNotes";
 import {
   getResourceNavigationGroupPath,
   resourceNavigationGroups,
@@ -44,10 +45,16 @@ const resourcesJsonLd = [
     title: resourcesTitle,
     description: resourcesDescription,
     path: "/resources",
-    items: resourceNavigationGroups.map((group) => ({
-      name: group.title,
-      path: getResourceNavigationGroupPath(group),
-    })),
+    items: [
+      ...resourceNavigationGroups.map((group) => ({
+        name: group.title,
+        path: getResourceNavigationGroupPath(group),
+      })),
+      ...applicationNotes.map((note) => ({
+        name: note.title,
+        path: `/resources/${note.slug}`,
+      })),
+    ],
   }),
 ];
 
@@ -171,9 +178,53 @@ export default function ResourcesPage() {
               <CustomerCaseStudies />
             </div>
 
-            <div
-              className="resource-index-contact-row"
+            <section
+              id="application-notes"
+              aria-labelledby="application-notes-title"
+              className="mt-12 scroll-mt-24 md:mt-16"
             >
+              <SectionIntro
+                className="resource-index-directory-head"
+                layout="stacked"
+                title="Application Notes"
+                titleId="application-notes-title"
+                description="Material selection and validation for molded parts in service."
+              />
+              <ul className="grid gap-[var(--ds-space-4)] md:grid-cols-3">
+                {applicationNotes.map((note) => (
+                  <li key={note.slug} className="min-w-0">
+                    <Card asChild variant="interactive" className="block h-full">
+                      <Link
+                        href={`/resources/${note.slug}`}
+                        aria-labelledby={`${note.slug}-title ${note.slug}-read`}
+                        className="flex h-full flex-col"
+                      >
+                        <Image
+                          src={note.cover.src}
+                          alt={note.cover.alt}
+                          width={960}
+                          height={480}
+                          sizes="(max-width: 767px) calc(100vw - 2rem), (max-width: 1550px) 31vw, 29rem"
+                          className="aspect-[2/1] w-full object-cover"
+                        />
+                        <div className="flex flex-1 flex-col gap-3 p-[var(--ds-space-5)]">
+                          <p className="section-kicker">{note.material} · {note.application}</p>
+                          <h3 id={`${note.slug}-title`} className="text-xl font-semibold leading-tight">
+                            {note.title}
+                          </h3>
+                          <p className="text-sm leading-6 text-slate-600">{note.description}</p>
+                          <span id={`${note.slug}-read`} className="mt-auto inline-flex items-center gap-2 pt-2 text-sm font-semibold text-[var(--ds-action-primary)]">
+                            Read More <ArrowRight aria-hidden="true" size={16} />
+                          </span>
+                        </div>
+                      </Link>
+                    </Card>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <div className="resource-index-contact-row">
               <div>
                 <h2>Need a grade-specific document?</h2>
                 <p>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { serializeJsonLd } from "@/lib/jsonLd";
 import { createContactHref } from "@/lib/contactContext";
+import { getApplicationNoteLinks } from "@/data/applicationNotes";
 import { ActionPanel } from "@/components/ActionPanel";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CarbonFiberPomComparison } from "@/components/CarbonFiberPomComparison";
@@ -152,7 +153,10 @@ export default async function ProductCategoryPage({
       (application): application is (typeof applications)[number] =>
         Boolean(application),
     );
-  const categorySelectionLinks = getCategorySelectionLinks(entry.category);
+  const categorySelectionLinks = [
+    ...getCategorySelectionLinks(entry.category),
+    ...getApplicationNoteLinks(entry.path),
+  ];
   const relatedComponentSolutions = getProductFamilyComponentRelations(
     entry.slug,
   )
