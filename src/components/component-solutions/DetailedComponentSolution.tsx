@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { componentCategoryHref } from "@/lib/partContext";
 import type { CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
 import { ActionPanel } from "@/components/ActionPanel";
@@ -419,7 +420,7 @@ export function DetailedComponentSolution({
                         <li key={owner.id}>
                           <Link
                             data-material-owner-type={owner.type}
-                            href={localizedHref(owner.path)}
+                            href={localizedHref(componentCategoryHref(owner.path, solution.slug))}
                           >
                             <span>{owner.label}</span>
                             <ArrowRight aria-hidden="true" size={15} />

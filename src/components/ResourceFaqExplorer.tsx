@@ -64,6 +64,7 @@ export function ResourceFaqExplorer({
   const activeModule =
     topicModules.find((module) => module.title === activeTitle) ??
     topicModules[0];
+  const moduleIndex = modules.findIndex((source) => source.title === activeModule?.title);
 
   return (
     <section
@@ -127,14 +128,13 @@ export function ResourceFaqExplorer({
             className="resource-faq-section stagger-list"
           >
             <div className="resource-faq-section-head">
-              <h2>{activeModule.title}</h2>
+              <h2 className="min-w-0 hyphens-auto [overflow-wrap:anywhere]">{activeModule.title}</h2>
             </div>
             <p>{activeModule.description}</p>
             <ResourceFaqAccordion
               key={activeModule.title}
-              moduleIndex={modules.findIndex(
-                (source) => source.title === activeModule.title,
-              )}
+              moduleIndex={moduleIndex}
+              sourceItems={modules[moduleIndex].faqItems ?? []}
               moduleTitle={activeModule.title}
               items={activeModule.faqItems ?? []}
               questionsAriaSuffix={copy.questionsAriaSuffix}

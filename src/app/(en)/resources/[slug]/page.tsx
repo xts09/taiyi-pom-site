@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { getEnglishSearchMetadata } from "@/lib/englishSearchMetadata";
 import { notFound } from "next/navigation";
 import { serializeJsonLd } from "@/lib/jsonLd";
 import { ResourceArticleLayout } from "@/components/ResourceArticleLayout";
+import { withPomTrialExample } from "@/data/pomTrialExample";
 import { ResourceCategoryPage } from "@/components/ResourceCategoryPage";
 import { ResourceFaqExplorer } from "@/components/ResourceFaqExplorer";
 import { ResourceGuideExplorer } from "@/components/ResourceGuideExplorer";
@@ -68,6 +70,7 @@ export async function generateMetadata({
     return createPageMetadata({
       title: `${getResourceNavigationGroupMetadataTitle(group)} | Taiyi Polymer`,
       description: group.description,
+      ...getEnglishSearchMetadata(sourcePath),
       path: sourcePath,
       image: group.image,
       imageAlt: group.imageAlt,
@@ -87,6 +90,7 @@ export async function generateMetadata({
   const metadata = createPageMetadata({
     title: `${page.metadataTitle ?? page.title} | Taiyi Polymer`,
     description: page.description,
+    ...getEnglishSearchMetadata(sourcePath),
     path: sourcePath,
     image: page.cover?.src ?? primaryMedia?.src,
     imageAlt: page.cover?.alt ?? primaryMedia?.alt,
@@ -201,10 +205,10 @@ export default async function ResourceDetailPage({
         ) : null}
 
         {usesArticleLayout ? (
-          <ResourceArticleLayout page={{
+          <ResourceArticleLayout page={withPomTrialExample({
             ...page,
             relatedLinks: [...page.relatedLinks, ...getApplicationNoteLinks(pagePath)],
-          }} />
+          })} />
         ) : hasFaqItems ? (
           <ResourceFaqExplorer modules={page.modules} />
         ) : usesGuideExplorer ? (

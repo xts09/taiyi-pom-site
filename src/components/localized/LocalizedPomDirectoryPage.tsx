@@ -1,3 +1,4 @@
+import { LocalizedGradeComparison } from "@/components/LocalizedGradeComparison";
 import Link from "next/link";
 import { ActionPanel } from "@/components/ActionPanel";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -279,9 +280,11 @@ export async function LocalizedPomDirectoryPage({
                   </Link>
                 </p>
               </div>
-              <span className="product-directory-count">
-                {sortedProducts.length} {messages.directory.countSuffix}
-              </span>
+              <LocalizedGradeComparison grades={sortedProducts} locale={localeSegment}>
+                <span className="product-directory-count">
+                  {sortedProducts.length} {messages.directory.countSuffix}
+                </span>
+              </LocalizedGradeComparison>
             </div>
 
             <GradeDirectory

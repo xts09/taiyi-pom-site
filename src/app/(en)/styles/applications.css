@@ -364,7 +364,13 @@
 
   .application-detail-shell.mesh-surface .application-use-head h2 {
     max-width: none;
+    hyphens: auto;
+    overflow-wrap: anywhere;
     font-size: clamp(1.8rem, 8vw, 2.35rem);
+  }
+
+  .application-detail-shell.mesh-surface .application-use-head h2:lang(de) {
+    font-size: clamp(1.375rem, 7vw, 2.35rem);
   }
 
   .application-component-owner-link {

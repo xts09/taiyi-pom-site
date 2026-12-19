@@ -1,5 +1,6 @@
 "use client";
 
+import { GradeComparison } from "@/components/GradeComparison";
 import Link from "next/link";
 import { getEngineeringDirectionHref } from "@/data/engineeringDirectionNavigation";
 import { useEffect } from "react";
@@ -266,9 +267,12 @@ export function ProductGrid({
               ) : null}
             </div>
 
-            <span className="product-directory-count">
-              {directoryCountLabel}
-            </span>
+            <GradeComparison grades={isEngineeringCategory ? engineeringGrades : filteredProducts}
+              additional={isEngineeringCategory ? undefined : products}>
+              <span className="product-directory-count">
+                {directoryCountLabel}
+              </span>
+            </GradeComparison>
           </div>
 
           {isEngineeringCategory ? (

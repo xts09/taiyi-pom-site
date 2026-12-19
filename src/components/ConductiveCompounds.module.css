@@ -742,7 +742,9 @@
   .namingLayout,
   .reviewLayout,
   .ctaLayout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    hyphens: auto;
+    overflow-wrap: anywhere;
     gap: 2rem;
   }
 
@@ -835,7 +837,6 @@
 
   .sectionHeading,
   .explorerHeading {
-    grid-template-columns: 1fr;
     gap: 1.4rem;
   }
 
@@ -844,7 +845,7 @@
   .namingLayout h2,
   .reviewLayout h2,
   .ctaLayout h2 {
-    font-size: 2rem;
+    font-size: clamp(1.5rem, 7.5vw, 2rem);
   }
 
   .seriesGrid {

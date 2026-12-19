@@ -392,6 +392,40 @@ test-condition notes stay outside the structural row component.
 The localized wear-POM category uses the matching selection-note class for
 EMS102/EMS162. Both states are maintained in the acceptance page.
 
+### Directory grade comparison
+
+`src/components/GradeComparison.tsx` owns the comparison trigger, native
+dialog, two required grade selectors, optional third grade, differences filter
+and inquiry handoff. Keep the directory row link intact. The category supplies
+its full ordered grade list before pagination. Keep the directory first in
+`comparisonPool` so filter selections retain their indices. Extra same-family
+grades appear only in the comparison selectors, grouped by category.
+`filterSuggestions` computes explicit changes and counts for the current
+directory. `LocalizedGradeComparison.tsx`
+resolves translated property labels on the server. The acceptance specimen at
+`/design-system#grade-directory` uses EPTL402, EMS102 and EMS162.
+
+`GradeLibraryProvider.tsx` resolves localized detail links and registered
+PDFs from the public catalog for product layouts and the directory specimen.
+`GradeLibrary.tsx` owns the saved list, visit history and detail-page controls.
+Keep these controls outside the linked directory row. `GradeFilter.tsx`
+stores the current filters, selections and scroll offsets on the history
+entry when opening a result. Comparison links carry no personal list data.
+
+Load `src/lib/exportGradePdf.ts` only when the visitor requests a PDF.
+Pass the displayed rows, selected grade order and active language through
+unchanged. The embedded font subset and license live in `public/fonts/grade-pdf`.
+
+`src/lib/gradeComparison.ts` uses the public core-property policy for the
+matrix. Keep the original property, test method and unit as the row identity
+before localization. Existing specialist comparison tables retain their own
+owners.
+
+The directory comparison's companion `GradeFilter.tsx` owns the selection
+dialog and passes selected directory indices to `GradeComparison.tsx`.
+`src/lib/gradeFilters.ts` defines eligible measurements. Verify both dialogs
+at `/design-system#grade-directory`, including reset and link restoration.
+
 ### Engineering Property Table — Canonical
 
 **Owner:** `src/components/EngineeringPropertyTable.tsx` owns the engineering

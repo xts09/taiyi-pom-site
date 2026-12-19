@@ -1,4 +1,9 @@
 import { expect, test } from "@playwright/test";
+import catalog from "../../src/generated/catalog.json";
+
+const gradeCount = catalog.filter(
+  ({ kind }) => kind === "product" || kind === "engineering-tds",
+).length;
 
 const languages = [
   { locale: "de", wear: "VERSCHLEISS", search: "Suchen" },
@@ -49,14 +54,20 @@ for (const { locale, wear, search: searchLabel } of languages) {
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "index, follow");
     await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(6);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://www.taiyipolymer.com${path}`);
-    await expect(page.locator(".resource-grade-browse-list a")).toHaveCount(115);
+    await expect(page.locator(".resource-grade-browse-list a")).toHaveCount(gradeCount);
     await expect(page.getByRole("button", { name: searchLabel, exact: true })).toBeVisible();
     expect(await page.locator("main").innerText()).not.toMatch(/[\u3400-\u9fff]/u);
 
     const search = page.locator('input[type="search"]');
     await search.fill(wear);
     await search.press("Enter");
-    await expect(page.locator(`main a[href="/${locale}/products/etm270h-wear-resistant-pom"]`)).toBeVisible();
+    await expect(page).toHaveURL((url) => url.searchParams.get("q") === wear);
+    const wearGrade = page.locator(`main a[href="/${locale}/products/etm270h-wear-resistant-pom"]`);
+    // The broad wear search also returns guides and engineering grades.
+    if (!(await wearGrade.count())) {
+      await page.locator('main a[href*="page=2#resource-results"]').first().click();
+    }
+    await expect(wearGrade).toBeVisible();
     expect(await page.locator("main").innerText()).not.toMatch(/[\u3400-\u9fff]/u);
 
     await page.goto(`${path}?resource=grade-data&family=POM&direction=wear-low-friction`);
@@ -75,7 +86,7 @@ for (const { locale, wear, search: searchLabel } of languages) {
     await page.goto(`${path}?q=no-such-grade-987654321`);
     await expect(page.locator(".resource-search-empty")).toBeVisible();
     expect(await page.locator("main").innerText()).not.toMatch(/[\u3400-\u9fff]/u);
-    await page.locator(".resource-search-empty a").click();
+    await page.locator(`.resource-search-empty a[href="${path}"]`).click();
     await expect(page).toHaveURL(`${origin}${path}`);
     await expect(search).toHaveValue("");
   });

@@ -3,11 +3,13 @@ import Link from "next/link";
 import { serializeJsonLd } from "@/lib/jsonLd";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { TechnicalDataQueryLink } from "@/components/TechnicalDataQueryLink";
+import { TechnicalSearchEmpty } from "@/components/TechnicalSearchEmpty";
 import { DocumentCard } from "@/components/DocumentCard";
 import { PaginationNav } from "@/components/PaginationNav";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { conductiveSeries } from "@/data/conductiveCompounds";
+import { conductiveGradeHref } from "@/lib/conductiveGradeLink";
 import { createEngineeringTdsSlug } from "@/data/engineeringTds";
 import {
   getTechnicalDataSearchValue,
@@ -239,10 +241,12 @@ export default async function TechnicalDataSheetsPage({
     activeDirection && activeDirectionFilter?.label,
   ].filter(Boolean);
   const getFilterHref = ({
+    query: searchTerm = query,
     resource = activeResource,
     family = activeFamily,
     direction = activeDirection,
   }: {
+    query?: string;
     resource?: string;
     family?: string;
     direction?: string;
@@ -256,8 +260,8 @@ export default async function TechnicalDataSheetsPage({
         : resource;
     const nextParams = new URLSearchParams();
 
-    if (query) {
-      nextParams.set("q", query);
+    if (searchTerm) {
+      nextParams.set("q", searchTerm);
     }
 
     if (nextResource) {
@@ -367,6 +371,7 @@ export default async function TechnicalDataSheetsPage({
                 id="resource-search"
                 name="q"
                 type="search"
+                autoComplete="off"
                 defaultValue={query}
                 aria-label="Search technical resources"
                 placeholder="e.g. POM, R35…"
@@ -593,7 +598,7 @@ export default async function TechnicalDataSheetsPage({
                     linkTitle
                     eyebrow="Conductive / Antistatic Grade Directory"
                     title={`${compound.grade} ${compound.matrix} Compound`}
-                    href="/products/conductive-antistatic-compounds#grade-explorer"
+                    href={conductiveGradeHref(compound.grade)}
                     description={`${series.shortLabel} direction with catalogue target band ${compound.rangeLabel}. Confirm the test method, units, and molded-part result before approval.`}
                     meta={
                       <>
@@ -657,16 +662,12 @@ export default async function TechnicalDataSheetsPage({
             />
             </>
           ) : (
-            <div className="resource-search-empty">
-              <h2>No matching resources found</h2>
-              <p>
-                Try a broader grade, document, or technical keyword. You can
-                also reset filters and search all Taiyi Polymer resource paths.
-              </p>
-              <Link href="/technical-data-sheets" scroll={false}>
-                Reset search
-              </Link>
-            </div>
+            <TechnicalSearchEmpty
+              query={query}
+              suggestions={selection.spellingSuggestions.map((grade) => ({
+                grade, href: getFilterHref({ query: grade }) + "#resource-results",
+              }))}
+            />
           )}
         </section>}
       </section>

@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { PartLink } from "@/components/PartLink";
 import { ActionPanel } from "@/components/ActionPanel";
 import { RelatedCaseStudies } from "@/components/RelatedCaseStudies";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { UnitText, ValueText } from "@/components/UnitText";
+import { GradeVisit } from "@/components/GradeLibrary";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { getGradeDocuments } from "@/data/company";
@@ -145,6 +147,7 @@ export function LocalizedProductGradePage({
               <div className="product-detail-main-copy stagger-list">
                 <p className="product-detail-eyebrow">{copy.eyebrow}</p>
                 <h1>{product.grade}</h1>
+                <GradeVisit grade={product.grade} locale={localeSegment} />
                 <p className="product-detail-summary">{copy.summary}</p>
 
                 <div className="product-detail-hero-bottom-row stagger-list">
@@ -171,14 +174,14 @@ export function LocalizedProductGradePage({
                         size="productDetailHero"
                         variant="productDetailPrimary"
                       >
-                        <Link href={sampleHref}>{copy.sampleAction}</Link>
+                        <PartLink href={sampleHref}>{copy.sampleAction}</PartLink>
                       </Button>
                       <Button
                         asChild
                         size="productDetailHero"
                         variant="productDetailSecondary"
                       >
-                        <Link href={evaluationHref}>{copy.evaluationAction}</Link>
+                        <PartLink href={evaluationHref}>{copy.evaluationAction}</PartLink>
                       </Button>
                     </div>
                   </div>
@@ -296,7 +299,7 @@ export function LocalizedProductGradePage({
                 </p>
               ) : null}
               <p>{copy.properties.body}</p>
-              <Link href={documentsHref}>{copy.properties.requestAction}</Link>
+              <PartLink href={documentsHref}>{copy.properties.requestAction}</PartLink>
             </div>
           </section>
 
@@ -379,7 +382,7 @@ export function LocalizedProductGradePage({
             eyebrowClassName="section-kicker mb-3"
             action={
               <Button asChild variant="inverse" className="h-auto px-5 py-3 text-sm">
-                <Link href={evaluationHref}>{copy.inquiry.action}</Link>
+                <PartLink href={evaluationHref}>{copy.inquiry.action}</PartLink>
               </Button>
             }
           >

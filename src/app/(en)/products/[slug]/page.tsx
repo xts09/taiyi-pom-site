@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { GradeVisit } from "@/components/GradeLibrary";
+import { PartLink } from "@/components/PartLink";
 import { notFound, permanentRedirect } from "next/navigation";
 import type { CSSProperties } from "react";
 import { serializeJsonLd } from "@/lib/jsonLd";
@@ -451,6 +453,7 @@ function EngineeringProductDetailPage({
                 </p>
 
                 <h1>{document.grade}</h1>
+                <GradeVisit grade={document.grade} locale="en" />
 
                 <p className="product-detail-summary">
                   {document.screening?.positioning ??
@@ -785,14 +788,14 @@ export default async function ProductDetailPage({
       ) : null}
       <div className="product-detail-hero-actions stagger-list">
         <Button asChild size="productDetailHero" variant="productDetailPrimary">
-          <Link href={sampleFirst ? sampleRequestHref : tdsRequestHref}>
+          <PartLink href={sampleFirst ? sampleRequestHref : tdsRequestHref}>
             {sampleFirst ? `Request an ${product.grade} Sample` : "Request Full TDS"}
-          </Link>
+          </PartLink>
         </Button>
         <Button asChild size="productDetailHero" variant="productDetailSecondary">
-          <Link href={sampleFirst ? gradeEvaluationHref : sampleRequestHref}>
+          <PartLink href={sampleFirst ? gradeEvaluationHref : sampleRequestHref}>
             {sampleFirst ? "Ask for Grade Evaluation" : "Request Sample"}
-          </Link>
+          </PartLink>
         </Button>
       </div>
     </div>
@@ -828,6 +831,7 @@ export default async function ProductDetailPage({
                 </p>
 
                 <h1>{product.grade}</h1>
+                <GradeVisit grade={product.grade} locale="en" />
 
                 {electricalProperties.length > 0 ? (
                   <dl
@@ -1008,7 +1012,7 @@ export default async function ProductDetailPage({
                   processing, impact, electrical, and project-specific data are
                   provided through TDS or project review.
                 </p>
-                <Link href={tdsRequestHref}>Request Full TDS</Link>
+                <PartLink href={tdsRequestHref}>Request Full TDS</PartLink>
               </div>
             </section>
           ) : (
@@ -1151,13 +1155,13 @@ export default async function ProductDetailPage({
                 variant="inverse"
                 className="h-auto px-5 py-3 text-sm"
               >
-                <Link
+                <PartLink
                   href={gradeEvaluationHref}
                 >
                   {campaignProfile
                     ? `Ask for ${product.grade} Evaluation`
                     : "Request Grade Evaluation"}
-                </Link>
+                </PartLink>
               </Button>
             }
           >

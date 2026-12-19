@@ -1,3 +1,4 @@
+import { LocalizedGradeComparison } from "@/components/LocalizedGradeComparison";
 import Link from "next/link";
 import { GradeDirectory, GradeDirectoryRow } from "@/components/GradeDirectory";
 import { ActionPanel } from "@/components/ActionPanel";
@@ -226,9 +227,11 @@ export function LocalizedEngineeringCategoryContent({
                 <h2>{copy.directory.title}</h2>
                 <p>{copy.directory.body}</p>
               </div>
-              <span className="product-directory-count">
-                {grades.length} {copy.directory.countSuffix}
-              </span>
+              <LocalizedGradeComparison grades={grades} locale={localeSegment}>
+                <span className="product-directory-count">
+                  {grades.length} {copy.directory.countSuffix}
+                </span>
+              </LocalizedGradeComparison>
             </div>
 
             <GradeDirectory

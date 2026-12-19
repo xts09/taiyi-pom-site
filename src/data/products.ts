@@ -15,6 +15,7 @@ export type Product = {
   title: string;
   grade: string;
   mfi: string;
+  glassFiberContent?: number;
   color: string;
   category: string;
   description: string;

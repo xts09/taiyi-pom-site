@@ -6,6 +6,7 @@ import type { ResourceFaqItem } from "@/data/resources";
 type ResourceFaqAccordionProps = {
   moduleIndex: number;
   moduleTitle: string;
+  sourceItems: ResourceFaqItem[];
   items: ResourceFaqItem[];
   questionsAriaSuffix?: string;
 };
@@ -19,17 +20,22 @@ const toAnchorId = (value: string) =>
 export function ResourceFaqAccordion({
   moduleIndex,
   moduleTitle,
+  sourceItems,
   items,
   questionsAriaSuffix = "questions",
 }: ResourceFaqAccordionProps) {
-  const itemIds = useMemo(
-    () =>
-      items.map((item, index) => {
-        const questionSlug = toAnchorId(item.question);
-        return `faq-${moduleIndex + 1}-${questionSlug || index + 1}`;
-      }),
-    [items, moduleIndex],
-  );
+  // Resolve collisions against the full topic so filtering never renumbers a question.
+  const ids = useMemo(() => {
+    const used = new Set<string>();
+    return new Map(sourceItems.map((item, index) => {
+      const base = `faq-${moduleIndex + 1}-${toAnchorId(item.question) || index + 1}`;
+      let id = base;
+      for (let suffix = 2; used.has(id); suffix++) id = `${base}-${suffix}`;
+      used.add(id);
+      return [item.question, id] as const;
+    }));
+  }, [sourceItems, moduleIndex]);
+  const itemIds = items.map((item) => ids.get(item.question)!);
   const [openItems, setOpenItems] = useState<Set<string>>(
     () => new Set(itemIds.slice(0, 1)),
   );

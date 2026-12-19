@@ -4,6 +4,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { DocumentCard } from "@/components/DocumentCard";
 import { PaginationNav } from "@/components/PaginationNav";
 import { TechnicalDataQueryLink } from "@/components/TechnicalDataQueryLink";
+import { TechnicalSearchEmpty } from "@/components/TechnicalSearchEmpty";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { createEngineeringTdsSlug } from "@/data/engineeringTds";
@@ -24,6 +25,7 @@ import type { LocalizedResourceArticleSlug } from "@/i18n/resourceTypes";
 import { getLocalizedHref } from "@/i18n/releaseManifest";
 import { getTechnicalSearchLocale } from "@/i18n/technicalDataSearchLocale";
 import { createContactHref } from "@/lib/contactContext";
+import { conductiveGradeHref } from "@/lib/conductiveGradeLink";
 import { serializeJsonLd } from "@/lib/jsonLd";
 import {
   createBreadcrumbJsonLd,
@@ -93,10 +95,12 @@ export function LocalizedTechnicalDataSearchPage({
     : localeSegment === "zh" ? copy.cleanHeading : messages.technicalData.title;
 
   const getFilterHref = ({
+    query: searchTerm = query,
     resource = activeResource,
     family = activeFamily,
     direction = activeDirection,
   }: {
+    query?: string;
     resource?: string;
     family?: string;
     direction?: string;
@@ -108,7 +112,7 @@ export function LocalizedTechnicalDataSearchPage({
         : resource;
     const nextParams = new URLSearchParams();
 
-    if (query) nextParams.set("q", query);
+    if (searchTerm) nextParams.set("q", searchTerm);
     if (nextResource) nextParams.set("resource", nextResource);
     if (family) nextParams.set("family", family);
     if (direction) nextParams.set("direction", direction);
@@ -170,6 +174,7 @@ export function LocalizedTechnicalDataSearchPage({
                 id="resource-search"
                 name="q"
                 type="search"
+                autoComplete="off"
                 defaultValue={query}
                 aria-label={copy.searchLabel}
                 placeholder={copy.searchPlaceholder}
@@ -371,9 +376,7 @@ export function LocalizedTechnicalDataSearchPage({
                     linkTitle
                     eyebrow={copy.conductiveEyebrow}
                     title={`${compound.grade} ${compound.matrix}`}
-                    href={localizedPath(
-                      "/products/conductive-antistatic-compounds#grade-explorer",
-                    )}
+                    href={localizedPath(conductiveGradeHref(compound.grade))}
                     description={language.conductiveDescription(series, compound.rangeLabel)}
                     meta={
                       <>
@@ -433,11 +436,16 @@ export function LocalizedTechnicalDataSearchPage({
             />
             </>
           ) : (
-            <div className="resource-search-empty">
-              <h2>{copy.noResultsTitle}</h2>
-              <p>{copy.noResultsBody}</p>
-              <Link href={pagePath}>{copy.reset}</Link>
-            </div>
+            <TechnicalSearchEmpty
+              query={query}
+              suggestions={selection.spellingSuggestions.map((grade) => ({
+                grade, href: getFilterHref({ query: grade }) + "#resource-results",
+              }))}
+              copy={copy}
+              resetHref={pagePath}
+              contactPath={localizedPath("/contact")}
+              source={messages.common.contactSourceTechnicalData}
+            />
           )}
 
           {!hasSearchIntent ? (

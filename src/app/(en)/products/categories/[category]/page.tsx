@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { getEnglishSearchMetadata } from "@/lib/englishSearchMetadata";
 import Link from "next/link";
+import { PartLink } from "@/components/PartLink";
 import { notFound, permanentRedirect } from "next/navigation";
 import { serializeJsonLd } from "@/lib/jsonLd";
 import { createContactHref } from "@/lib/contactContext";
@@ -122,6 +124,7 @@ export async function generateMetadata({
       entry.category === "POM"
         ? "Compare PLATFORM modified POM compounds for wear, impact, reinforcement and electrical control. Explore grade data and request documents for your project."
         : getCategoryDescription(entry.category),
+    ...getEnglishSearchMetadata(entry.path),
     path: entry.path,
     languageAlternates: getLanguageAlternatesForPath(entry.path),
     ...socialMedia,
@@ -318,9 +321,9 @@ export default async function ProductCategoryPage({
 
             <div className="product-hero-cta">
               <Button asChild size="productHero" variant="productHeroPrimary">
-                <Link href={isPomCategory ? "#material-families" : contactHref}>
+                <PartLink href={isPomCategory ? "#material-families" : contactHref}>
                   {heroPrimaryActionLabel}
-                </Link>
+                </PartLink>
               </Button>
               <Button asChild size="productHero" variant="productHeroSecondary">
                 {isPomCategory ? (
@@ -547,7 +550,7 @@ export default async function ProductCategoryPage({
               variant="inverse"
               className="h-auto px-7 py-3 text-sm"
             >
-              <Link href={contactHref}>Discuss Your Application</Link>
+              <PartLink href={contactHref}>Discuss Your Application</PartLink>
             </Button>
           }
         >

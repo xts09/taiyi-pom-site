@@ -4,6 +4,7 @@ import { ActionPanel } from "@/components/ActionPanel";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { EngineeringPropertyTable } from "@/components/EngineeringPropertyTable";
 import { UnitText, ValueText } from "@/components/UnitText";
+import { GradeVisit } from "@/components/GradeLibrary";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { getGradeDocuments } from "@/data/company";
@@ -111,6 +112,7 @@ export function LocalizedEngineeringGradePage({
               <div className="product-detail-main-copy stagger-list">
                 <p className="product-detail-eyebrow">{copy.eyebrow}</p>
                 <h1>{document.grade}</h1>
+                <GradeVisit grade={document.grade} locale={localeSegment} />
                 <p className="product-detail-summary">{copy.summary}</p>
 
                 <div className="product-detail-hero-bottom-row stagger-list">

@@ -58,17 +58,40 @@ test("secondary section navigation preserves fragment and focus semantics", asyn
   await expect(gradesTab).toHaveAttribute("aria-current", "location");
 });
 
+test("Chinese FAQ questions keep independent answers when filtered", async ({ page }) => {
+  await page.goto("/zh/resources/faq");
+  const first = page.getByRole("button", { name: "什么是改性 POM？" });
+  const second = page.getByRole("button", { name: "如何选择 POM 牌号？" });
+  await expect(first).toHaveAttribute("aria-expanded", "true");
+  await expect(second).toHaveAttribute("aria-expanded", "false");
+  const panelId = await second.getAttribute("aria-controls");
+  const panel = page.locator(`[id="${panelId}"]`);
+  await expect(panel).toHaveCount(1);
+  await second.click();
+  await expect(first).toHaveAttribute("aria-expanded", "true");
+  await expect(panel).toBeVisible();
+  await page.locator("#resource-faq-search").fill("如何选择 POM 牌号");
+  await expect(first).toHaveCount(0);
+  await expect(second).toHaveAttribute("aria-controls", panelId!);
+  await expect(panel).toBeVisible();
+  await second.click();
+  await expect(panel).toBeHidden();
+  await page.locator("#resource-faq-search").clear();
+  await expect(first).toHaveAttribute("aria-expanded", "true");
+  await expect(second).toHaveAttribute("aria-expanded", "false");
+});
+
 test("mobile show-more controls a real region and retains keyboard focus", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/zh/applications/automotive");
+  await page.goto("/zh/applications/electronics");
 
-  const toggle = page.locator(".application-expandable-toggle").first();
+  const toggle = page.locator("#application-material-directions .application-expandable-toggle");
   const controlledId = await toggle.getAttribute("aria-controls");
 
   expect(controlledId).toBeTruthy();
-  expect(controlledId).not.toBe("application-material-directions");
+  expect(controlledId).toBe("application-material-directions-additional");
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
 
   const region = page.locator(`#${controlledId}`);
@@ -86,7 +109,7 @@ test("mobile show-more controls a real region and retains keyboard focus", async
 
   await expect(toggle).toBeFocused();
   await expect(toggle).toHaveAttribute("aria-expanded", "true");
-  await expect(toggle).toContainText("收起材料方向");
+  await expect(toggle).toContainText("收起候选材料");
   await expect(firstAdditionalItem).toBeVisible();
   expect(
     await page.evaluate(

@@ -1987,6 +1987,14 @@ html:lang(zh) .home-redesign .home-hero .hero-motion-copy {
     padding: var(--home-space-xl) var(--home-space-md);
   }
 
+  .home-material-actions > a {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+    text-wrap: balance;
+  }
+
   .home-application-grid,
   .home-component-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

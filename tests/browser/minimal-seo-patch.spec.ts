@@ -196,7 +196,7 @@ test("Material Selection consumers and structured data use the allowlisted names
   );
 });
 
-test("all resource group metadata titles remain stable", async ({ page, baseURL }) => {
+test("resource and PPA search snippets match their canonical pages", async ({ page, baseURL }) => {
   await blockExternalRequests(page, baseURL);
   const groups = [
     [
@@ -211,8 +211,18 @@ test("all resource group metadata titles remain stable", async ({ page, baseURL 
     ],
     [
       "/resources/data-validation",
-      "Data & Validation Resources | Taiyi Polymer",
-      "Compare grade evidence, find technical data, prepare replacement trials, and confirm the documents needed for production release.",
+      "Engineering Plastics Data Sheets & Wear Tests | Taiyi Polymer",
+      "Find technical data sheets (TDS) by grade and review POM wear tests with specimen photos, test conditions and measured results.",
+    ],
+    [
+      "/resources/alternative-pom-grade-validation",
+      "Alternative POM Grade Validation Checklist | Taiyi Polymer",
+      "Compare a replacement POM grade with your current resin. Check molding conditions, part dimensions and functional performance before production approval.",
+    ],
+    [
+      "/products/categories/ppa-compound",
+      "PPA Compounds for High Heat – GF30 & GF50 | Taiyi Polymer",
+      "Compare EAG630H (30% glass fiber), EAG650H (50% glass fiber) and low-friction PPA grades for high-temperature parts. Request a TDS or sample.",
     ],
   ] as const;
 

@@ -7,7 +7,7 @@ export const gearLandingCopy = {
     summary: "Compare POM materials for molded transmission gears, worm wheels and small gear mechanisms with different load, wear and dimensional requirements.",
     secondary: "Compare Materials",
     materialsTitle: "POM Materials for Gears",
-    materialsIntro: "Compare balanced, wear-modified and reinforced POM for overall part performance, friction and wear, and deformation under load.",
+    materialsIntro: "For tooth wear, compare ENM1040 with the current gear at the same torque, speed and lubrication. Track backlash and wear on both gears. If teeth crack at the root, check peak load and root geometry first.",
     directions: [
       { title: "Balanced POM", purpose: "For general transmission and dimensional consistency.", check: "Validate fatigue and dimensional stability at the actual torque, speed and temperature." },
       { title: "Wear-resistant POM", purpose: "For sliding contact and friction or wear concerns.", check: "Test the actual mating part and lubrication. Friction data alone does not predict gear life." },
@@ -40,7 +40,7 @@ export const gearLandingCopy = {
     allCasesAction: "View all customer cases",
     caseAction: "Read the Case Study",
     inquiryTitle: "Request POM Grade Data for Gears",
-    inquirySummary: "Share your current material, main concern and operating conditions to request relevant grade data and discuss sample needs.",
+    inquirySummary: "Send a gear drawing, mating material, torque, speed and target life. Include a wear photo or backlash limit so we can suggest a trial grade and sample quantity.",
     technicalTitle: "Working through a gear problem?",
     technicalIntro: "Open the topic that matches your current design or test question.",
     diagnosis: "Wear, noise, distortion or premature failure",

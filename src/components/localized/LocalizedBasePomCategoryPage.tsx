@@ -1,4 +1,6 @@
+import { LocalizedGradeComparison } from "@/components/LocalizedGradeComparison";
 import Link from "next/link";
+import { PartLink } from "@/components/PartLink";
 import type { CSSProperties } from "react";
 import { ActionPanel } from "@/components/ActionPanel";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -190,7 +192,7 @@ export function LocalizedProductCategoryContent({
 
               <div className="product-hero-cta">
                 <Button asChild size="productHero" variant="productHeroPrimary">
-                  <Link href={contactHref}>{copy.hero.contactAction}</Link>
+                  <PartLink href={contactHref}>{copy.hero.contactAction}</PartLink>
                 </Button>
                 <Button asChild size="productHero" variant="productHeroSecondary">
                   <Link href={technicalDataHref}>
@@ -223,9 +225,11 @@ export function LocalizedProductCategoryContent({
                 <h2>{copy.directory.title}</h2>
                 <p>{copy.directory.body}</p>
               </div>
-              <span className="product-directory-count">
-                {categoryProducts.length} {copy.directory.countSuffix}
-              </span>
+              <LocalizedGradeComparison grades={categoryProducts} locale={localeSegment}>
+                <span className="product-directory-count">
+                  {categoryProducts.length} {copy.directory.countSuffix}
+                </span>
+              </LocalizedGradeComparison>
             </div>
 
             <div className="product-directory">
@@ -255,7 +259,7 @@ export function LocalizedProductCategoryContent({
                     );
 
                 return (
-                  <Link
+                  <PartLink
                     key={product.slug}
                     href={href}
                     className="product-directory-row products-motion-row"
@@ -322,7 +326,7 @@ export function LocalizedProductCategoryContent({
                         ? copy.directory.detailAction
                         : copy.directory.reviewAction}
                     </span>
-                  </Link>
+                  </PartLink>
                 );
               })}
             </div>
@@ -429,7 +433,7 @@ export function LocalizedProductCategoryContent({
             }
             action={
               <Button asChild variant="inverse" className="h-auto px-7 py-3 text-sm">
-                <Link href={contactHref}>{copy.inquiry.action}</Link>
+                <PartLink href={contactHref}>{copy.inquiry.action}</PartLink>
               </Button>
             }
           >

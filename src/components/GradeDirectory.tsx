@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { PartLink } from "@/components/PartLink";
 import type { CSSProperties, ReactNode } from "react";
 import { GradeDirectoryPagination } from "@/components/GradeDirectoryPagination";
 import type { PaginationLocale } from "@/components/PaginationNav";
@@ -55,7 +55,7 @@ export function GradeDirectoryRow({
   title,
 }: GradeDirectoryRowProps) {
   return (
-    <Link
+    <PartLink
       href={href}
       className="product-directory-row products-motion-row"
       style={{ "--item-index": index } as CSSProperties}
@@ -81,6 +81,6 @@ export function GradeDirectoryRow({
       </dl>
 
       <span className="product-directory-action">{action}</span>
-    </Link>
+    </PartLink>
   );
 }

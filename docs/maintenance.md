@@ -55,6 +55,11 @@ source-supported. Combined glass/mineral filler does not establish an exact
 glass-fiber percentage. Engineering result labels use the same catalog fields.
 Grade-only, free-text and MFI queries keep their existing matching behavior.
 
+For grade names, `src/lib/gradeSpelling.ts` indexes formatted catalogue codes
+without spaces or hyphens, preserving slashes. A collision disables that
+normalized match. Only offer spelling suggestions for an empty search after
+applying active filters. Keep the original reference for inquiries.
+
 ## Functional POM copy
 
 The specialist POM landings use `src/data/pomLandingPages.ts` for English and

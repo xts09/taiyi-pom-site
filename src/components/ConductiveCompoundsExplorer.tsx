@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { createContactHref } from "@/lib/contactContext";
 import { focusDirectoryResults } from "@/lib/focusDirectoryResults";
+import { createGradeIndex, gradeKey } from "@/lib/gradeSpelling";
 import { Search } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { PaginationNav } from "@/components/PaginationNav";
@@ -21,6 +23,7 @@ import {
 import styles from "./ConductiveCompounds.module.css";
 
 type TechnologyFilter = "all" | ConductiveTechnology;
+const conductiveIndex = createGradeIndex(conductiveCompounds.map(({ grade }) => grade));
 type RangeFilter = "all" | ConductiveRange;
 
 type ConductiveCompoundsExplorerProps = {
@@ -121,28 +124,53 @@ const rangeOptionsByTechnology: Record<
   all: ["r35", "r68", "r610"],
 };
 
-export function ConductiveCompoundsExplorer({
+export function ConductiveCompoundsExplorer(props: ConductiveCompoundsExplorerProps) {
+  return (
+    <Suspense fallback={<Explorer {...props} />}>
+      <LinkedExplorer {...props} />
+    </Suspense>
+  );
+}
+
+function LinkedExplorer(props: ConductiveCompoundsExplorerProps) {
+  const grade = useSearchParams().get("grade");
+  const target = conductiveCompounds.find((item) => item.grade === grade);
+  return <Explorer key={target?.grade} {...props} target={target} />;
+}
+
+function Explorer({
+  target,
   defaultTechnology = "cnt",
   groupByMatrix = false,
   localeSegment,
   messages = defaultConductiveCompoundsExplorerMessages,
-}: ConductiveCompoundsExplorerProps) {
+}: ConductiveCompoundsExplorerProps & { target?: ConductiveCompound }) {
   const [technology, setTechnology] =
-    useState<TechnologyFilter>(defaultTechnology);
+    useState<TechnologyFilter>(target?.technology ?? defaultTechnology);
   const [matrix, setMatrix] = useState("all");
   const [range, setRange] = useState<RangeFilter>("all");
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(target?.grade ?? "");
   const [page, setPage] = useState(1);
+
+  useEffect(() => {
+    if (!target) return;
+    const frame = requestAnimationFrame(() => focusDirectoryResults("grade-results"));
+    return () => cancelAnimationFrame(frame);
+  }, [target]);
 
   const filteredCompounds = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
+    const exactGrade = conductiveIndex.get(gradeKey(query));
 
     return conductiveCompounds.filter((compound) => {
+      // An exact ABS code must not also select the PC/ABS grade.
+      if (exactGrade && compound.grade !== exactGrade) return false;
       const matchesTechnology =
         technology === "all" || compound.technology === technology;
       const matchesMatrix = matrix === "all" || compound.matrix === matrix;
       const matchesRange = range === "all" || compound.range === range;
       const matchesQuery =
+        compound.grade === exactGrade ||
         !normalizedQuery ||
         compound.grade.toLowerCase().includes(normalizedQuery) ||
         compound.matrix.toLowerCase().includes(normalizedQuery);

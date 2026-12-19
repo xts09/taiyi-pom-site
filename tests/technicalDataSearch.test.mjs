@@ -5,6 +5,7 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 
 import { normalizeTechnicalDataQuery } from "../src/lib/technicalDataQueryVocabulary.ts";
+import { conductiveGradeHref } from "../src/lib/conductiveGradeLink.ts";
 import {
   zhTechnicalDataSearchMessages,
   zhTechnicalDataSearchVocabulary,
@@ -118,6 +119,19 @@ test("treats catalogue document state as registration evidence, not nonexistence
   assert.match(readProjectFile("src/i18n/technicalDataSearchLocale.ts"), /申请技术资料并说明应用条件/);
 });
 
+test("every conductive record has a unique, reversible result link", () => {
+  const entries = catalog.filter((item) => item.kind === "conductive-entry");
+  const links = entries.map(({ grade }) => {
+    const url = new URL(conductiveGradeHref(grade), "https://example.org");
+    assert.equal(url.pathname, "/products/conductive-antistatic-compounds");
+    assert.equal(url.searchParams.get("grade"), grade);
+    assert.equal(url.hash, "#grade-results");
+    return url.href;
+  });
+  assert.ok(links.length);
+  assert.equal(new Set(links).size, entries.length);
+});
+
 test("serves shared localized search while retaining grade browsing and evidence boundaries", () => {
   const englishRoute = readProjectFile(
     "src/app/(en)/technical-data-sheets/page.tsx",
@@ -134,10 +148,8 @@ test("serves shared localized search while retaining grade browsing and evidence
   assert.doesNotMatch(localizedRoute, /localeConfig\.urlSegment === "zh"/);
   assert.match(localizedSearch, /getTechnicalSearchLocale\(localeSegment\)/);
   assert.match(localizedSearch, /technicalDataGradeBrowseGroups\.map/);
-  assert.match(
-    localizedSearch,
-    /\/products\/conductive-antistatic-compounds#grade-explorer/,
-  );
+  assert.match(englishRoute, /conductiveGradeHref\(compound.grade\)/);
+  assert.match(localizedSearch, /localizedPath\(conductiveGradeHref\(compound.grade\)\)/);
   assert.match(localizedSearch, /description=\{copy\.suggestedReview\}/);
   assert.match(zhTechnicalDataSearchMessages.suggestedEyebrow, /候选/);
   assert.match(

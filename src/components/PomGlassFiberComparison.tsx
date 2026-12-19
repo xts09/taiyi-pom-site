@@ -1,3 +1,6 @@
+import { GradeComparison } from "@/components/GradeComparison";
+import { LocalizedGradeComparison } from "@/components/LocalizedGradeComparison";
+import { toLegacyProduct } from "@/data/catalog/legacyAdapter";
 import { catalogProducts, type CatalogProperty } from "@/data/catalog";
 import { getLocalizedHref } from "@/i18n/releaseManifest";
 import {
@@ -74,6 +77,11 @@ export function PomGlassFiberComparison({
     >
       <GlassFiberGradeHeading eyebrow={copy.eyebrow} title={copy.title}
         titleId="gf-comparison-title" description={copy.intro} count={`${grades.length} ${copy.count}`} />
+      {locale === "zh" ? (
+        <LocalizedGradeComparison grades={grades.map(toLegacyProduct)} locale="zh" />
+      ) : (
+        <GradeComparison grades={grades.map(toLegacyProduct)} additional={catalogProducts.map(toLegacyProduct)} />
+      )}
       <GlassFiberGradeCards actionLabel={copy.webData} grades={grades.map(grade => ({
         grade: grade.grade,
         href: localHref(`/products/${grade.slug}`),

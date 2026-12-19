@@ -2328,6 +2328,7 @@
   .product-category-shell
   .product-application-list-item
   strong {
+  overflow-wrap: anywhere;
   color: #0f172a;
   font-size: 0.95rem;
   font-weight: 700;
@@ -2789,6 +2790,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .products-motion-root .product-category-shell .product-application-list,
   .products-motion-root
     .product-category-shell
     .product-application-directory-rich
@@ -2867,6 +2869,17 @@
 }
 
 @media (max-width: 47.999rem) {
+  .products-motion-root .product-hero-cta > a,
+  .product-detail-sheet .detail-cta [data-slot="action-panel-action"] > a {
+    max-width: 100%;
+    height: auto;
+    padding-block: var(--ds-space-3);
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+    text-wrap: balance;
+  }
+
   .products-motion-root .product-category-shell .product-family-map {
     padding: var(--ds-space-8) 0 var(--ds-space-12);
   }
@@ -2899,12 +2912,14 @@
     grid-template-rows: none;
   }
 
+  .products-motion-root .product-category-shell .product-application-list,
   .products-motion-root
     .product-category-shell
     .product-application-directory-rich
     .product-application-list {
     grid-template-columns: minmax(0, 1fr);
     grid-auto-rows: auto;
+    column-gap: 0;
   }
 
   .products-motion-root
@@ -3881,7 +3896,16 @@
 
   .product-detail-snapshot-grid,
   .product-detail-support-section {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .product-detail-support-section {
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+
+  .product-detail-support-section h2:lang(de) {
+    font-size: clamp(var(--ds-text-lg), 6vw, 1.45rem);
   }
 
   .product-detail-evaluation-steps {

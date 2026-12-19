@@ -11,6 +11,7 @@ import { engineeringTdsDocuments } from "@/data/engineeringTds";
 import { findGradeCrossReference } from "@/data/gradeCrossReferences";
 import { products } from "@/data/products";
 import { resourcePages } from "@/data/resources";
+import { createGradeIndex, gradeKey, suggestGradeNames } from "@/lib/gradeSpelling";
 import { matchesTechnicalQuery } from "@/lib/mfiSearch";
 import {
   getReinforcementLabel,
@@ -154,6 +155,10 @@ export const hasRegisteredTechnicalDataPdf = [
   ...catalogEngineeringTds,
 ].some((record) => documentStateFromTds(record.tds) === "registered-pdf");
 
+const gradeIndex = createGradeIndex([
+  ...products, ...engineeringTdsDocuments, ...conductiveCompounds,
+].map(({ grade }) => grade));
+
 export function selectTechnicalDataSearch({
   params,
   vocabulary = [],
@@ -162,6 +167,9 @@ export function selectTechnicalDataSearch({
   vocabulary?: readonly TechnicalDataSearchAlias[];
 }) {
   const query = getTechnicalDataSearchValue(params.q).trim();
+  const key = gradeKey(query);
+  const exactGrade = gradeIndex.get(key);
+  const eligible: string[] = [];
   const canonicalQuery = normalizeTechnicalDataQuery(query, vocabulary);
   const activeResource = getTechnicalDataSearchValue(params.resource).trim();
   const requestedFamily = getTechnicalDataSearchValue(params.family).trim();
@@ -197,9 +205,10 @@ export function selectTechnicalDataSearch({
             !directionCategories ||
             directionCategories.includes(document.category);
 
+          if (!matchesFamily || !matchesDirection) return false;
+          if (exactGrade) return document.grade === exactGrade;
+          eligible.push(document.grade);
           return (
-            matchesFamily &&
-            matchesDirection &&
             matchesReinforcedGradeQuery(canonicalQuery, {
               family: document.family,
               category: document.category,
@@ -232,7 +241,10 @@ export function selectTechnicalDataSearch({
         const matchesDirection =
           !directionCategories ||
           directionCategories.includes(product.category);
-        const matchesQuery = matchesReinforcedGradeQuery(canonicalQuery, {
+        if (!matchesFamily || !matchesDirection) return false;
+        if (exactGrade) return product.grade === exactGrade;
+        eligible.push(product.grade);
+        return matchesReinforcedGradeQuery(canonicalQuery, {
           family: "POM",
           category: product.category,
           filler: catalogProducts.find((record) => record.slug === product.slug)
@@ -251,7 +263,6 @@ export function selectTechnicalDataSearch({
           mfi: product.mfi,
         });
 
-        return matchesFamily && matchesDirection && matchesQuery;
       })
     : [];
 
@@ -260,11 +271,12 @@ export function selectTechnicalDataSearch({
         const matchesFamily = !activeFamily || compound.matrix === activeFamily;
         const matchesDirection =
           !activeDirection || activeDirection === "conductive-antistatic";
+        if (!matchesFamily || !matchesDirection) return false;
+        if (exactGrade) return compound.grade === exactGrade;
+        eligible.push(compound.grade);
         const series = conductiveSeries[compound.technology];
 
         return (
-          matchesFamily &&
-          matchesDirection &&
           matchesTechnicalQuery(canonicalQuery, {
             fields: [
               compound.grade,
@@ -280,6 +292,7 @@ export function selectTechnicalDataSearch({
     : [];
 
   const crossReferenceMatch =
+    !exactGrade &&
     canonicalQuery &&
     productResourceAllowed &&
     (!activeFamily || activeFamily === "POM")
@@ -362,6 +375,8 @@ export function selectTechnicalDataSearch({
     activeDirection,
     hasSearchIntent,
     totalResults,
+    spellingSuggestions: !totalResults && !exactGrade && !crossReferenceMatch
+      ? suggestGradeNames(key, eligible) : [],
     crossReferenceMatch,
     resourceResults,
     engineeringResults,

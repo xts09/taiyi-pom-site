@@ -1,4 +1,6 @@
 import { GradeDirectory, GradeDirectoryRow } from "@/components/GradeDirectory";
+import { LocalizedGradeComparison } from "@/components/LocalizedGradeComparison";
+import { GradeLibraryProvider } from "@/components/GradeLibraryProvider";
 import { products } from "@/data/products";
 import { translateExpandedText } from "@/i18n/expandedLocaleContent";
 import { chinesePomDirectoryMessages } from "@/i18n/messages/zh-CN-pom-directory";
@@ -11,6 +13,9 @@ export function PomDirectoryShowcase({ preview }: { preview: PreviewConfig }) {
   return (
     <div className="products-motion-root">
       <div className="product-category-shell">
+      <GradeLibraryProvider locale={preview.localeSegment ?? "zh"}>
+        <LocalizedGradeComparison grades={grades} locale={preview.localeSegment ?? "zh"} />
+      </GradeLibraryProvider>
       <GradeDirectory enabled={false} labels={["牌号与配方", "目录典型值", "资料"]}>
         {grades.map((product, index) => (
           <GradeDirectoryRow

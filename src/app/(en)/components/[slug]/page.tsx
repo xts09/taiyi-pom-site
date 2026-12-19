@@ -12,7 +12,7 @@ import {
 } from "@/data/componentSolutions";
 import { applications } from "@/data/applications";
 import { resolveComponentApplicationReferences } from "@/data/applicationComponentRelations";
-import { getComponentSolutionDetailBySlug } from "@/data/componentSolutionDetails";
+import { getEnglishComponentDetail } from "@/data/englishComponentDetails";
 import {
   loadEnglishApplicationProfiles,
   localizeApplication,
@@ -44,7 +44,7 @@ export async function generateMetadata({
 }: ComponentSolutionPageProps): Promise<Metadata> {
   const { slug } = await params;
   const solution = getComponentSolutionBySlug(slug);
-  const detail = getComponentSolutionDetailBySlug(slug);
+  const detail = getEnglishComponentDetail(slug);
 
   if (!solution) {
     return {};
@@ -71,7 +71,7 @@ export default async function ComponentSolutionPage({
 }: ComponentSolutionPageProps) {
   const { slug } = await params;
   const solution = getComponentSolutionBySlug(slug);
-  const detail = getComponentSolutionDetailBySlug(slug);
+  const detail = getEnglishComponentDetail(slug);
 
   if (!solution) {
     notFound();

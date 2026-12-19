@@ -1434,6 +1434,35 @@ Home alignment is part of the product quality bar. Section content should not wa
 
 Product pages should make comparison easy: family/category context, grade list, key properties, document links, and practical CTAs.
 
+In POM, PA6, PA66 and PPA directories, visitors can compare two or three
+grades across series within the same polymer. Selectors group grades by
+series and shared links can restore selections outside the starting series. Initial
+columns follow directory order and imply no recommendation. Use public core
+properties, declared POM glass-fiber percentages and the directory MFI where
+a method-specific MFI is missing. Keep that last value separate and identify
+the missing conditions. Retain missing cells and avoid automated rankings.
+Pass the selection to grade evaluation as candidates, preserving the part
+context when present. Cross-material conductive directory rows remain outside
+this comparison.
+
+Filter within the current directory using minimum tensile strength, HDT at
+1.8 MPa, MFI at 195 °C / 2.16 kg and exact glass fiber content where available.
+Exclude missing or incompatible measurements only for active constraints.
+With no matches, offer adjustments that change the fewest filters and show
+the resulting counts. Apply a change only when the visitor chooses it.
+Shared comparison links restore two or three ordered grades and the differences
+toggle using a URL fragment. Do not include inquiry fields or part history.
+The downloadable A4 comparison reflects the current language, grade order
+and differences filter. It contains only public comparison data and the
+generation date. Refer visitors to the latest individual TDS for final selection.
+
+My grades keeps saved grade codes and the 12 most recently viewed distinct
+grades in browser storage across languages. Clearing recent views keeps
+favorites intact. Returning from a filter result restores the selection
+and scroll position. Each comparison column links to the grade's public
+data and offers a download only for a registered TDS PDF. For data-only
+records, offer a TDS request with the individual grade already selected.
+
 Application pages should connect part function to material review direction. Use images and compact engineering notes, not long generic paragraphs.
 
 Resources pages should feel like technical guides. They can use search, topic navigation, accordions, or module lists, but the layout must stay calm and readable.

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { componentCategoryHref } from "@/lib/partContext";
 import type { CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
 import { ActionPanel } from "@/components/ActionPanel";
@@ -115,7 +116,7 @@ export function PrecisionGearLanding({
                               <Link
                                 className={styles.link}
                                 data-material-owner-type={owner.type}
-                                href={href(owner.path)}
+                                href={href(componentCategoryHref(owner.path, solution.slug))}
                                 key={owner.id}
                               >
                                 <span>{materialOwnerLabels?.[owner.id] ?? owner.label}</span>

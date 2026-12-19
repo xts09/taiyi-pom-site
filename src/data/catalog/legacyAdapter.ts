@@ -7,6 +7,7 @@ export const toLegacyProduct = (product: CatalogProduct): Product => ({
   title: product.title,
   grade: product.grade,
   mfi: product.mfi?.display ?? "",
+  glassFiberContent: product.glassFiberContent,
   color: product.colors.join(" / "),
   category: product.category,
   description: product.description,

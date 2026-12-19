@@ -79,7 +79,11 @@ export const zhTechnicalDataSearchMessages = {
   queryHeading: (query: string, count: number) =>
     `“${query}”找到 ${count} 条结果`,
   filteredHeading: (count: number) => `筛选后找到 ${count} 条结果`,
+  suggestionLabel: "你要找的是以下牌号吗？",
   noResultsTitle: "没有找到匹配内容",
+  referenceHint: "如果你在找特定牌号，可以把搜索词带到询盘表单，发送前可修改。",
+  reviewReference: "请帮我核对牌号",
+  selectionHelp: "咨询材料选型",
   noResultsBody: "请尝试更宽泛的牌号、材料方向或应用关键词。",
   browseTitle: "浏览全部牌号数据",
   browseBody: (count: number) =>
