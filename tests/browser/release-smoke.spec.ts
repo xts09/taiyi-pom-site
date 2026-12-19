@@ -7,7 +7,7 @@ async function noOverflow(page: Page) {
 }
 
 async function expectDirectoryGrade(page: Page, href: string, grade: string) {
-  const link = page.locator(`main a[href="${href}"]`).filter({ hasText: grade }).first();
+  const link = page.locator(`main a[href="${href}"]`).filter({ has: page.getByRole("heading", { name: grade, exact: true }) });
   const next = page.getByRole("button", { name: /^(Next|Weiter|下一页|Suivant|Próxima)$/ });
   // Follow the visible directory controls instead of assuming every grade is on page one.
   for (let visited = 0; visited < 20; visited += 1) {
